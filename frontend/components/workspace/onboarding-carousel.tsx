@@ -15,38 +15,38 @@ type OnboardingSlide = {
 
 const slides: OnboardingSlide[] = [
   {
-    badge: "01 / 05  •  THE CORE",
+    badge: "01 / 05  ·  THE CORE",
     title: "Generate Your Canvas",
     description:
-      "Upload a PDF or ask a question, and watch DelvIn instantly generate a rich, interactive visual solution board tailored for you.",
+      "Upload a PDF or ask a question, and watch Delvin turn it into a clear, interactive solution board—built around the way you learn.",
     label: "Your ideas, made tangible",
   },
   {
-    badge: "02 / 05  •  DEEP DIVE",
+    badge: "02 / 05  ·  DEEP DIVE",
     title: "The Explanation Wand",
     description:
-      "Select any generated formula or complex text with the Wand tool to unlock step-by-step Socratic breakdowns and deep explanations.",
+      "Select any formula with the Wand to get a thoughtful, step-by-step explanation. Complex ideas become easier to understand, one concept at a time.",
     label: "Every concept, within reach",
   },
   {
-    badge: "03 / 05  •  KNOWLEDGE BASE",
+    badge: "03 / 05  ·  KNOWLEDGE BASE",
     title: "Personal Memory Box",
     description:
-      "Bookmark your key formulas, graphs, and complete step-by-step solutions with a single click for instant review anytime.",
+      "Save useful formulas and solved questions with a click. Your best explanations stay close, ready whenever it is time to review.",
     label: "Keep what matters close",
   },
   {
-    badge: "04 / 05  •  PRODUCTIVITY",
+    badge: "04 / 05  ·  PRODUCTIVITY",
     title: "Smart Task Tracker",
     description:
-      "Working on multi-question assignments? Extract and track entire problem sets seamlessly in your personal sidebar task list.",
+      "Turn an entire assignment into a clear checklist. Delvin extracts the questions and helps you see exactly what is next.",
     label: "Progress you can see",
   },
   {
-    badge: "05 / 05  •  WELCOME",
+    badge: "05 / 05  ·  WELCOME",
     title: "Ready to Elevate Your Workflow?",
     description:
-      "You are all set! Jump into the workspace, drop a PDF or question, and explore the future of academic learning.",
+      "You are all set. Bring a PDF or a question to your workspace and make your next study session count.",
     label: "Your next breakthrough starts here",
   },
 ]
@@ -99,7 +99,7 @@ export function OnboardingCarousel({ onDismiss }: { onDismiss: () => void }) {
         </button>
         <div className="animate-in fade-in fill-mode-both relative grid items-center gap-6 px-1 pt-12 pb-2 duration-300 sm:gap-10 sm:px-3 sm:pt-5 sm:pb-3 md:grid-cols-[1.12fr_.88fr] md:gap-11 md:px-5 md:py-5">
           <div className="relative min-w-0">
-            <div className="relative aspect-[16/8.5] w-full overflow-hidden rounded-[1.15rem] border border-border bg-muted/30">
+            <div className="relative mx-auto aspect-[1.25/1] max-h-[460px] w-full max-w-[min(100%,575px)] overflow-hidden rounded-[1.15rem] border border-border bg-muted/30">
               <OnboardingScene activeSlide={active} />
             </div>
             <p className="mt-3 flex items-center gap-1.5 px-1 text-[10px] text-muted-foreground">

@@ -5,18 +5,16 @@ import {
   Bookmark,
   BookMarked,
   Calculator,
-  ChevronDown,
   CircleHelp,
-  Eraser,
   FileText,
   FunctionSquare,
   Hand,
   MousePointer2,
   Pencil,
   Plus,
-  Trash2,
   Type,
 } from "lucide-react"
+import type { CSSProperties } from "react"
 import { TutorAvatar } from "./tutor-avatar"
 
 const SCENE_CSS = `
@@ -58,7 +56,7 @@ const SCENE_CSS = `
 .ob-g-s1,
 .ob-g-s2,
 .ob-g-s3 { opacity: 0; }
-.ob-g-pdf { left: 12%; top: 22%; transform: scale(0.92); }
+.ob-g-pdf { left: 8%; top: 34%; transform: scale(0.9); }
 .ob-g-cursor { left: 14%; top: 34%; }
 .ob-g-chip { transform: translateY(4px) scale(0.92); }
 .ob-g-menu { transform: translateY(6px) scale(0.96); transform-origin: bottom left; }
@@ -89,269 +87,261 @@ const SCENE_CSS = `
 .ob-t-cursor { left: 38%; top: 40%; }
 .ob-t-chip { transform: translateY(4px) scale(0.92); }
 .ob-t-menu { transform: translateY(4px) scale(0.96); transform-origin: bottom left; }
-.ob-r-side { animation: ob-r-in 0.48s cubic-bezier(0.22, 1, 0.36, 1) both; }
-.ob-r-desk { animation: ob-r-in 0.52s 0.07s cubic-bezier(0.22, 1, 0.36, 1) both; }
-.ob-r-chat { animation: ob-r-in 0.55s 0.14s cubic-bezier(0.22, 1, 0.36, 1) both; }
-.ob-r-avatar { animation: ob-r-avatar 2.8s 0.7s ease-in-out infinite; }
+.ob-f-float {
+  animation-name: ob-f-float;
+  animation-duration: var(--ob-dur, 6s);
+  animation-delay: var(--ob-delay, 0s);
+  animation-timing-function: ease-in-out;
+  animation-iteration-count: infinite;
+}
 
 @keyframes ob-g-pdf {
-  0% { opacity: 0; left: 8%; top: 22%; transform: scale(0.9); }
-  5% { opacity: 1; left: 10%; top: 26%; transform: scale(1); }
-  17% { opacity: 1; left: 60%; top: 74%; transform: scale(1); }
-  23% { opacity: 0; left: 62%; top: 78%; transform: scale(0.8); }
-  100% { opacity: 0; left: 8%; top: 22%; transform: scale(0.9); }
+  0% { opacity: 0; left: 8%; top: 34%; transform: scale(0.9); animation-timing-function: linear; }
+  5% { opacity: 1; left: 10%; top: 38%; transform: scale(1); animation-timing-function: linear; }
+  27.7% { opacity: 1; left: 58%; top: 84%; transform: scale(1); }
+  33.7% { opacity: 0; left: 62%; top: 88%; transform: scale(0.8); }
+  100% { opacity: 0; left: 8%; top: 34%; transform: scale(0.9); }
 }
 @keyframes ob-g-cursor {
-  0% { opacity: 0; left: 14%; top: 36%; transform: scale(1); }
-  5% { opacity: 1; left: 16%; top: 40%; }
-  17% { opacity: 1; left: 64%; top: 78%; }
-  27% { opacity: 1; left: 65%; top: 89%; transform: scale(1); }
-  30% { opacity: 1; left: 65%; top: 91%; transform: scale(0.86); }
-  33% { opacity: 1; left: 65%; top: 89%; transform: scale(1); }
-  39% { opacity: 1; left: 66%; top: 70%; transform: scale(1); }
-  42% { opacity: 1; left: 66%; top: 72%; transform: scale(0.86); }
-  45% { opacity: 1; left: 68%; top: 70%; transform: scale(1); }
-  52% { opacity: 1; left: 95.5%; top: 89%; transform: scale(1); }
-  55% { opacity: 1; left: 95.5%; top: 91%; transform: scale(0.86); }
-  58% { opacity: 1; left: 90%; top: 84%; transform: scale(1); }
-  66% { opacity: 0; left: 90%; top: 80%; }
+  0% { opacity: 0; left: 14%; top: 36%; transform: scale(1); animation-timing-function: linear; }
+  5% { opacity: 1; left: 16%; top: 40%; animation-timing-function: linear; }
+  27.7% { opacity: 1; left: 64%; top: 86%; animation-timing-function: cubic-bezier(0.32, 0.16, 0.24, 1); }
+  33.9% { opacity: 1; left: 58.1%; top: 93.2%; transform: scale(1); }
+  37% { opacity: 1; left: 58.1%; top: 93.6%; transform: scale(0.86); }
+  40% { opacity: 1; left: 58.6%; top: 93.2%; transform: scale(1); animation-timing-function: cubic-bezier(0.32, 0.16, 0.24, 1); }
+  46.2% { opacity: 1; left: 63.5%; top: 88.5%; transform: scale(1); }
+  49.3% { opacity: 1; left: 63.5%; top: 88.9%; transform: scale(0.86); }
+  52.3% { opacity: 1; left: 64.1%; top: 88.5%; transform: scale(1); animation-timing-function: cubic-bezier(0.32, 0.16, 0.24, 1); }
+  63.4% { opacity: 1; left: 96.1%; top: 93.2%; transform: scale(1); }
+  66.5% { opacity: 1; left: 96.1%; top: 93.6%; transform: scale(0.86); }
+  69.5% { opacity: 1; left: 92%; top: 90%; transform: scale(1); animation-timing-function: cubic-bezier(0.32, 0.16, 0.24, 1); }
+  76.5% { opacity: 0; left: 88%; top: 84%; }
   100% { opacity: 0; left: 14%; top: 36%; transform: scale(1); }
 }
 @keyframes ob-g-chip {
-  0%, 16% { opacity: 0; transform: translateY(4px) scale(0.9); }
-  22%, 52% { opacity: 1; transform: none; }
-  57%, 100% { opacity: 0; transform: translateY(2px) scale(0.96); }
+  0%, 26.7% { opacity: 0; transform: translateY(4px) scale(0.9); }
+  32.7%, 63.4% { opacity: 1; transform: none; }
+  68.4%, 100% { opacity: 0; transform: translateY(2px) scale(0.96); }
 }
 @keyframes ob-g-menu {
-  0%, 31% { opacity: 0; transform: translateY(6px) scale(0.96); }
-  35%, 46% { opacity: 1; transform: none; }
-  50%, 100% { opacity: 0; transform: translateY(4px) scale(0.98); }
+  0%, 38% { opacity: 0; transform: translateY(6px) scale(0.96); }
+  42%, 53.3% { opacity: 1; transform: none; }
+  57.3%, 100% { opacity: 0; transform: translateY(4px) scale(0.98); }
 }
 @keyframes ob-g-item {
-  0%, 38% { background-color: transparent; }
-  41%, 45% { background-color: var(--accent); }
+  0%, 45.3% { background-color: transparent; }
+  48.3%, 52.3% { background-color: var(--accent); }
   100% { background-color: transparent; }
 }
 @keyframes ob-g-plus {
-  0%, 28% { transform: scale(1); }
-  31% { transform: scale(0.84); }
-  35%, 100% { transform: scale(1); }
+  0%, 35% { transform: scale(1); }
+  38% { transform: scale(0.84); }
+  42%, 100% { transform: scale(1); }
 }
 @keyframes ob-g-plus-fill {
-  0%, 31% { opacity: 0; }
-  35%, 46% { opacity: 1; }
-  50%, 100% { opacity: 0; }
+  0%, 38% { opacity: 0; }
+  42%, 53.3% { opacity: 1; }
+  57.3%, 100% { opacity: 0; }
 }
 @keyframes ob-g-plus-icon {
-  0%, 31% { color: var(--muted-foreground); }
-  35%, 46% { color: white; }
-  50%, 100% { color: var(--muted-foreground); }
+  0%, 38% { color: var(--muted-foreground); }
+  42%, 53.3% { color: white; }
+  57.3%, 100% { color: var(--muted-foreground); }
 }
 @keyframes ob-g-typed {
-  0%, 43% { opacity: 0; }
-  47%, 53% { opacity: 1; }
-  57%, 100% { opacity: 0; }
+  0%, 50.3% { opacity: 0; }
+  54.3%, 64.4% { opacity: 1; }
+  68.5%, 100% { opacity: 0; }
 }
 @keyframes ob-g-ph {
-  0%, 43% { opacity: 1; }
-  47%, 53% { opacity: 0; }
-  57%, 100% { opacity: 1; }
+  0%, 50.3% { opacity: 1; }
+  54.3%, 64.4% { opacity: 0; }
+  68.5%, 100% { opacity: 1; }
 }
 @keyframes ob-g-send {
-  0%, 52% { transform: scale(1); }
-  55% { transform: scale(0.84); }
-  59%, 100% { transform: scale(1); }
+  0%, 63.5% { transform: scale(1); }
+  66.5% { transform: scale(0.84); }
+  70.5%, 100% { transform: scale(1); }
 }
 @keyframes ob-g-bubble {
-  0%, 54% { opacity: 0; transform: translateY(6px) scale(0.97); }
-  60%, 96% { opacity: 1; transform: none; }
+  0%, 65.5% { opacity: 0; transform: translateY(6px) scale(0.97); }
+  71.5%, 96% { opacity: 1; transform: none; }
   100% { opacity: 0; transform: translateY(4px) scale(0.98); }
 }
 @keyframes ob-g-think {
-  0%, 57% { opacity: 0; }
-  61%, 70% { opacity: 1; }
-  76%, 100% { opacity: 0; }
+  0%, 68.5% { opacity: 0; }
+  72.5%, 81.5% { opacity: 1; }
+  87.5%, 100% { opacity: 0; }
 }
 @keyframes ob-g-blink {
   0%, 80%, 100% { opacity: 0.3; }
   40% { opacity: 1; }
 }
 @keyframes ob-g-q {
-  0%, 62% { opacity: 0; transform: translateY(8px); }
-  66%, 96% { opacity: 1; transform: none; }
+  0%, 73.5% { opacity: 0; transform: translateY(8px); }
+  77.5%, 96% { opacity: 1; transform: none; }
   100% { opacity: 0; transform: translateY(6px); }
 }
 @keyframes ob-g-s1 {
-  0%, 67% { opacity: 0; transform: translateY(8px); }
-  71%, 96% { opacity: 1; transform: none; }
+  0%, 78.5% { opacity: 0; transform: translateY(8px); }
+  82.5%, 96% { opacity: 1; transform: none; }
   100% { opacity: 0; transform: translateY(6px); }
 }
 @keyframes ob-g-s2 {
-  0%, 72% { opacity: 0; transform: translateY(8px); }
-  76%, 96% { opacity: 1; transform: none; }
+  0%, 83.5% { opacity: 0; transform: translateY(8px); }
+  87.5%, 96% { opacity: 1; transform: none; }
   100% { opacity: 0; transform: translateY(6px); }
 }
 @keyframes ob-g-s3 {
-  0%, 77% { opacity: 0; transform: translateY(8px); }
-  81%, 96% { opacity: 1; transform: none; }
+  0%, 88.5% { opacity: 0; transform: translateY(8px); }
+  92.5%, 96% { opacity: 1; transform: none; }
   100% { opacity: 0; transform: translateY(6px); }
 }
 .ob-w-cursor, .ob-w-menu, .ob-w-card, .ob-w-arrow, .ob-w-tool-fill { opacity: 0; }
 .ob-w-cursor { left: 8%; top: 30%; }
-.ob-w-menu { transform: translateX(-50%) translateY(4px) scale(0.96); }
+.ob-w-menu { transform: translateY(4px) scale(0.96); }
 .ob-w-card { transform: translate(6px, 6px); }
-.ob-w-arrow-line { stroke-dasharray: 1; stroke-dashoffset: 1; }
+.ob-w-arrow { transform: scale(0.94); transform-origin: 54% 51%; }
 .ob-w-tool-icon { color: var(--primary); }
 @keyframes ob-w-cursor {
-  0% { opacity: 0; left: 8%; top: 30%; transform: scale(1); }
-  6% { opacity: 1; left: 6%; top: 46%; }
-  16% { opacity: 1; left: 3.4%; top: 62%; transform: scale(1); }
-  20% { opacity: 1; left: 3.4%; top: 64%; transform: scale(0.86); }
-  24% { opacity: 1; left: 4.5%; top: 62%; transform: scale(1); }
-  36% { opacity: 1; left: 24%; top: 44%; transform: scale(1); }
-  40% { opacity: 1; left: 24%; top: 46%; transform: scale(0.86); }
-  46% { opacity: 1; left: 15%; top: 34%; transform: scale(1); }
-  50% { opacity: 1; left: 15%; top: 36%; transform: scale(0.86); }
-  54% { opacity: 1; left: 17%; top: 34%; transform: scale(1); }
-  64% { opacity: 0; left: 30%; top: 40%; }
+  0% { opacity: 0; left: 8%; top: 30%; transform: scale(1); animation-timing-function: cubic-bezier(0.32, 0.16, 0.24, 1); }
+  12.3% { opacity: 1; left: 3.8%; top: 56.8%; transform: scale(1); }
+  15.4% { opacity: 1; left: 3.8%; top: 57.5%; transform: scale(0.86); }
+  18.5% { opacity: 1; left: 4.6%; top: 56.8%; transform: scale(1); animation-timing-function: cubic-bezier(0.32, 0.16, 0.24, 1); }
+  24.6% { opacity: 1; left: 18.5%; top: 58.5%; transform: scale(1); }
+  27.7% { opacity: 1; left: 18.5%; top: 59.2%; transform: scale(0.86); animation-timing-function: cubic-bezier(0.32, 0.16, 0.24, 1); }
+  33.8% { opacity: 1; left: 17.1%; top: 53.2%; transform: scale(1); }
+  36.9% { opacity: 1; left: 17.1%; top: 53.9%; transform: scale(0.86); }
+  40% { opacity: 1; left: 18%; top: 53.2%; transform: scale(1); animation-timing-function: cubic-bezier(0.32, 0.16, 0.24, 1); }
+  46.9% { opacity: 0; left: 22%; top: 48%; }
   100% { opacity: 0; left: 8%; top: 30%; transform: scale(1); }
 }
 @keyframes ob-w-tool {
-  0%, 16% { transform: scale(1); }
-  20% { transform: scale(0.86); }
-  24%, 100% { transform: scale(1); }
+  0%, 12.3% { transform: scale(1); }
+  15.4% { transform: scale(0.86); }
+  18.5%, 100% { transform: scale(1); }
 }
 @keyframes ob-w-tool-fill {
-  0%, 18% { opacity: 0; }
-  23%, 96% { opacity: 1; }
+  0%, 13.4% { opacity: 0; }
+  18.4%, 96% { opacity: 1; }
   100% { opacity: 0; }
 }
 @keyframes ob-w-tool-icon {
-  0%, 18% { color: var(--primary); }
-  23%, 96% { color: white; }
+  0%, 13.4% { color: var(--primary); }
+  18.4%, 96% { color: white; }
   100% { color: var(--primary); }
 }
 @keyframes ob-w-formula {
-  0%, 34% { background-color: transparent; color: var(--foreground); }
-  40%, 96% { background-color: #f8d7e8; color: #3f1d36; }
+  0%, 21.7% { background-color: transparent; color: var(--foreground); }
+  27.7%, 96% { background-color: #f8d7e8; color: #3f1d36; }
   100% { background-color: transparent; color: var(--foreground); }
 }
 @keyframes ob-w-menu {
-  0%, 40% { opacity: 0; transform: translateX(-50%) translateY(4px) scale(0.96); }
-  44%, 53% { opacity: 1; transform: translateX(-50%); }
-  57%, 100% { opacity: 0; transform: translateX(-50%) translateY(3px) scale(0.98); }
+  0%, 27.7% { opacity: 0; transform: translateY(4px) scale(0.96); }
+  31.7%, 39.9% { opacity: 1; transform: none; }
+  43.9%, 100% { opacity: 0; transform: translateY(3px) scale(0.98); }
 }
 @keyframes ob-w-mitem {
-  0%, 47% { background-color: transparent; }
-  49%, 53% { background-color: var(--accent); }
+  0%, 33.9% { background-color: transparent; }
+  35.9%, 39.9% { background-color: var(--accent); }
   100% { background-color: transparent; }
 }
 @keyframes ob-w-card {
-  0%, 54% { opacity: 0; transform: translate(6px, 6px); }
-  66%, 96% { opacity: 1; transform: none; }
+  0%, 40.9% { opacity: 0; transform: translate(6px, 6px); }
+  52.9%, 96% { opacity: 1; transform: none; }
   100% { opacity: 0; transform: translate(4px, 4px); }
 }
 @keyframes ob-w-arrow {
-  0%, 60% { opacity: 0; }
-  64%, 96% { opacity: 1; }
-  100% { opacity: 0; }
-}
-@keyframes ob-w-arrow-line {
-  0%, 62% { stroke-dashoffset: 1; }
-  78%, 96% { stroke-dashoffset: 0; }
-  100% { stroke-dashoffset: 1; }
-}
-@keyframes ob-w-arrow-head {
-  0%, 74% { opacity: 0; }
-  80%, 96% { opacity: 1; }
-  100% { opacity: 0; }
+  0%, 46.9% { opacity: 0; transform: scale(0.94); }
+  50.9%, 96% { opacity: 1; transform: scale(1); }
+  100% { opacity: 0; transform: scale(0.94); }
 }
 @keyframes ob-m-cursor {
   0% { opacity: 0; left: 62%; top: 66%; transform: scale(1); }
-  3% { opacity: 1; left: 62%; top: 66%; }
-  10% { opacity: 1; left: 94.2%; top: 17.6%; transform: scale(1); }
-  18% { opacity: 1; left: 94.2%; top: 19.5%; transform: scale(0.86); }
-  22% { opacity: 1; left: 94.8%; top: 17.6%; transform: scale(1); }
-  48% { opacity: 1; left: 94.8%; top: 17.6%; transform: scale(1); }
-  57% { opacity: 1; left: 45%; top: 52%; transform: scale(1); }
-  62% { opacity: 1; left: 45%; top: 53.4%; transform: scale(0.86); }
-  65% { opacity: 1; left: 46%; top: 52%; transform: scale(1); }
-  68% { opacity: 1; left: 56%; top: 46.4%; transform: scale(1); }
-  76% { opacity: 1; left: 56%; top: 47%; transform: scale(0.86); }
-  79% { opacity: 1; left: 57%; top: 46.4%; transform: scale(1); }
-  86% { opacity: 0; left: 54%; top: 48%; }
+  3% { opacity: 1; left: 62%; top: 66%; animation-timing-function: cubic-bezier(0.32, 0.16, 0.24, 1); }
+  20.4% { opacity: 1; left: 94.2%; top: 17%; transform: scale(1); }
+  23% { opacity: 1; left: 94.2%; top: 16.9%; transform: scale(0.86); }
+  25.7% { opacity: 1; left: 94.6%; top: 17%; transform: scale(1); }
+  51.7% { opacity: 1; left: 94.6%; top: 17%; transform: scale(1); animation-timing-function: cubic-bezier(0.32, 0.16, 0.24, 1); }
+  71.2% { opacity: 1; left: 43.2%; top: 58%; transform: scale(1); }
+  73.9% { opacity: 1; left: 43.2%; top: 58.7%; transform: scale(0.86); }
+  76.5% { opacity: 1; left: 44%; top: 58%; transform: scale(1); animation-timing-function: cubic-bezier(0.32, 0.16, 0.24, 1); }
+  81.9% { opacity: 1; left: 51.5%; top: 52.6%; transform: scale(1); }
+  84.5% { opacity: 1; left: 51.5%; top: 52.5%; transform: scale(0.86); }
+  87.2% { opacity: 1; left: 52.2%; top: 52.6%; transform: scale(1); animation-timing-function: cubic-bezier(0.32, 0.16, 0.24, 1); }
+  93.2% { opacity: 0; left: 52%; top: 56%; }
   100% { opacity: 0; left: 62%; top: 66%; transform: scale(1); }
 }
 @keyframes ob-m-mark {
-  0%, 16% { transform: scale(1); }
-  18% { transform: scale(0.82); }
-  24% { transform: scale(1.14); }
-  30%, 100% { transform: scale(1); }
+  0%, 21% { transform: scale(1); }
+  23% { transform: scale(0.82); }
+  29% { transform: scale(1.14); }
+  35%, 100% { transform: scale(1); }
 }
 @keyframes ob-m-fill {
-  0%, 18% { opacity: 0; }
-  22%, 96% { opacity: 1; }
+  0%, 23% { opacity: 0; }
+  27%, 96% { opacity: 1; }
   100% { opacity: 0; }
 }
 @keyframes ob-m-outline {
-  0%, 18% { opacity: 1; }
-  22%, 96% { opacity: 0; }
+  0%, 23% { opacity: 1; }
+  27%, 96% { opacity: 0; }
   100% { opacity: 1; }
 }
 @keyframes ob-m-ring {
-  0%, 18% { opacity: 0; box-shadow: 0 0 0 0 transparent; }
-  26% {
+  0%, 23% { opacity: 0; box-shadow: 0 0 0 0 transparent; }
+  31% {
     opacity: 1;
     box-shadow:
       0 0 0 2px color-mix(in oklab, var(--brand) 50%, transparent),
       0 0 18px color-mix(in oklab, var(--brand) 26%, transparent);
   }
-  40%, 96% { opacity: 1; box-shadow: 0 0 0 1.5px color-mix(in oklab, var(--brand) 32%, transparent); }
+  45%, 96% { opacity: 1; box-shadow: 0 0 0 1.5px color-mix(in oklab, var(--brand) 32%, transparent); }
   100% { opacity: 0; box-shadow: 0 0 0 0 transparent; }
 }
 @keyframes ob-m-sol {
-  0%, 20% { box-shadow: 0 1px 1px rgb(0 0 0 / 0.04), 0 12px 28px -16px rgb(0 0 0 / 0.28); }
-  28% {
+  0%, 25% { box-shadow: 0 1px 1px rgb(0 0 0 / 0.04), 0 12px 28px -16px rgb(0 0 0 / 0.28); }
+  33% {
     box-shadow:
       0 0 0 2px color-mix(in oklab, var(--brand) 45%, transparent),
       0 10px 22px -12px color-mix(in oklab, var(--brand) 70%, transparent);
   }
-  40%, 100% { box-shadow: 0 1px 1px rgb(0 0 0 / 0.04), 0 12px 28px -16px rgb(0 0 0 / 0.28); }
+  45%, 100% { box-shadow: 0 1px 1px rgb(0 0 0 / 0.04), 0 12px 28px -16px rgb(0 0 0 / 0.28); }
 }
 @keyframes ob-m-form {
-  0%, 74% { box-shadow: 0 1px 1px rgb(0 0 0 / 0.04), 0 12px 28px -16px rgb(0 0 0 / 0.28); }
-  82% {
+  0%, 82.5% { box-shadow: 0 1px 1px rgb(0 0 0 / 0.04), 0 12px 28px -16px rgb(0 0 0 / 0.28); }
+  90.5% {
     box-shadow:
       0 0 0 2px color-mix(in oklab, var(--brand) 45%, transparent),
       0 10px 22px -12px color-mix(in oklab, var(--brand) 70%, transparent);
   }
-  92%, 100% { box-shadow: 0 1px 1px rgb(0 0 0 / 0.04), 0 12px 28px -16px rgb(0 0 0 / 0.28); }
+  96%, 100% { box-shadow: 0 1px 1px rgb(0 0 0 / 0.04), 0 12px 28px -16px rgb(0 0 0 / 0.28); }
 }
 @keyframes ob-m-plus-s {
-  0%, 20% { opacity: 0; transform: scale(0.6); }
-  26% { opacity: 1; transform: scale(1.14); }
-  32%, 96% { opacity: 1; transform: scale(1); }
+  0%, 25% { opacity: 0; transform: scale(0.6); }
+  31% { opacity: 1; transform: scale(1.14); }
+  37%, 96% { opacity: 1; transform: scale(1); }
   100% { opacity: 0; transform: scale(0.6); }
 }
 @keyframes ob-m-plus-f {
-  0%, 74% { opacity: 0; transform: scale(0.6); }
-  80% { opacity: 1; transform: scale(1.14); }
-  86%, 96% { opacity: 1; transform: scale(1); }
+  0%, 82.5% { opacity: 0; transform: scale(0.6); }
+  88.5% { opacity: 1; transform: scale(1.14); }
+  94.5%, 96% { opacity: 1; transform: scale(1); }
   100% { opacity: 0; transform: scale(0.6); }
 }
 @keyframes ob-m-formula {
-  0%, 60% { background-color: transparent; color: var(--foreground); }
-  66%, 96% { background-color: #f8d7e8; color: #3f1d36; }
+  0%, 71.9% { background-color: transparent; color: var(--foreground); }
+  77.9%, 96% { background-color: #f8d7e8; color: #3f1d36; }
   100% { background-color: transparent; color: var(--foreground); }
 }
 @keyframes ob-m-menu {
-  0%, 62% { opacity: 0; transform: translateY(4px) scale(0.96); }
-  66%, 76% { opacity: 1; transform: none; }
-  80%, 100% { opacity: 0; transform: translateY(3px) scale(0.98); }
+  0%, 73.9% { opacity: 0; transform: translateY(4px) scale(0.96); }
+  77.9%, 84.5% { opacity: 1; transform: none; }
+  88.5%, 100% { opacity: 0; transform: translateY(3px) scale(0.98); }
 }
 @keyframes ob-m-save {
-  0%, 70% { background-color: transparent; }
-  73%, 77% { background-color: #f4e8ee; }
+  0%, 78.5% { background-color: transparent; }
+  81.5%, 85.5% { background-color: #f4e8ee; }
   100% { background-color: transparent; }
 }
 @keyframes ob-t-blink {
@@ -361,8 +351,8 @@ const SCENE_CSS = `
 @keyframes ob-t-pdf {
   0% { opacity: 0; left: 34%; top: 32%; transform: scale(0.9); }
   3% { opacity: 1; left: 36%; top: 36%; transform: scale(1); }
-  14% { opacity: 1; left: 68%; top: 76%; transform: scale(1); }
-  18% { opacity: 0; left: 70%; top: 80%; transform: scale(0.86); }
+  14% { opacity: 1; left: 50%; top: 82%; transform: scale(1); }
+  18% { opacity: 0; left: 52%; top: 86%; transform: scale(0.86); }
   100% { opacity: 0; left: 34%; top: 32%; transform: scale(0.9); }
 }
 @keyframes ob-t-chip {
@@ -373,19 +363,19 @@ const SCENE_CSS = `
 @keyframes ob-t-cursor {
   0% { opacity: 0; left: 38%; top: 40%; transform: scale(1); }
   3% { opacity: 1; left: 38%; top: 40%; }
-  14% { opacity: 1; left: 70%; top: 78%; transform: scale(1); }
-  24% { opacity: 1; left: 64.8%; top: 93%; transform: scale(1); }
-  27% { opacity: 1; left: 64.8%; top: 93.6%; transform: scale(0.86); }
-  29% { opacity: 1; left: 65.4%; top: 93%; transform: scale(1); }
-  34% { opacity: 1; left: 72%; top: 85.8%; transform: scale(1); }
-  36% { opacity: 1; left: 72%; top: 86.2%; transform: scale(0.86); }
-  38% { opacity: 1; left: 73%; top: 85.8%; transform: scale(1); }
-  42% { opacity: 1; left: 84%; top: 78%; transform: scale(1); }
-  70% { opacity: 1; left: 84%; top: 78%; transform: scale(1); }
-  74% { opacity: 1; left: 96.4%; top: 93%; transform: scale(1); }
-  76% { opacity: 1; left: 96.4%; top: 93.6%; transform: scale(0.86); }
-  78% { opacity: 1; left: 94%; top: 93%; transform: scale(1); }
-  86% { opacity: 0; left: 86%; top: 76%; }
+  14% { opacity: 1; left: 54%; top: 86%; transform: scale(1); }
+  24% { opacity: 1; left: 48.1%; top: 94.6%; transform: scale(1); }
+  27% { opacity: 1; left: 48.1%; top: 95.5%; transform: scale(0.86); }
+  29% { opacity: 1; left: 48.6%; top: 94.6%; transform: scale(1); }
+  34% { opacity: 1; left: 53.9%; top: 87.2%; transform: scale(1); }
+  36% { opacity: 1; left: 53.9%; top: 87.2%; transform: scale(0.86); }
+  38% { opacity: 1; left: 54.5%; top: 87.2%; transform: scale(1); }
+  42% { opacity: 1; left: 72%; top: 94%; transform: scale(1); }
+  70% { opacity: 1; left: 72%; top: 94%; transform: scale(1); }
+  74% { opacity: 1; left: 95.9%; top: 94.6%; transform: scale(1); }
+  76% { opacity: 1; left: 95.9%; top: 95.5%; transform: scale(0.86); }
+  78% { opacity: 1; left: 93%; top: 94.6%; transform: scale(1); }
+  86% { opacity: 0; left: 86%; top: 80%; }
   100% { opacity: 0; left: 38%; top: 40%; transform: scale(1); }
 }
 @keyframes ob-t-menu {
@@ -444,13 +434,9 @@ const SCENE_CSS = `
   78%, 98% { opacity: 1; transform: none; }
   100% { opacity: 0; transform: translateY(4px); }
 }
-@keyframes ob-r-in {
-  from { opacity: 0; transform: translateY(6px); }
-  to { opacity: 1; transform: none; }
-}
-@keyframes ob-r-avatar {
-  0%, 100% { box-shadow: 0 0 0 0 color-mix(in oklab, var(--brand) 0%, transparent); }
-  50% { box-shadow: 0 0 0 3px color-mix(in oklab, var(--brand) 34%, transparent); }
+@keyframes ob-f-float {
+  0%, 100% { transform: translateY(-4px); }
+  50% { transform: translateY(4px); }
 }
 
 .ob-g-pdf { animation: ob-g-pdf 6.5s linear infinite both; }
@@ -473,17 +459,15 @@ const SCENE_CSS = `
 .ob-g-s1 { animation: ob-g-s1 6.5s linear infinite both; }
 .ob-g-s2 { animation: ob-g-s2 6.5s linear infinite both; }
 .ob-g-s3 { animation: ob-g-s3 6.5s linear infinite both; }
-.ob-w-cursor { animation: ob-w-cursor 6.5s linear infinite both; }
-.ob-w-tool { animation: ob-w-tool 6.5s linear infinite both; }
-.ob-w-tool-fill { animation: ob-w-tool-fill 6.5s linear infinite both; }
-.ob-w-tool-icon { animation: ob-w-tool-icon 6.5s linear infinite both; }
-.ob-w-formula { animation: ob-w-formula 6.5s linear infinite both; }
-.ob-w-menu { animation: ob-w-menu 6.5s linear infinite both; }
-.ob-w-mitem { animation: ob-w-mitem 6.5s linear infinite both; }
-.ob-w-card { animation: ob-w-card 6.5s linear infinite both; }
-.ob-w-arrow { animation: ob-w-arrow 6.5s linear infinite both; }
-.ob-w-arrow-line { animation: ob-w-arrow-line 6.5s linear infinite both; }
-.ob-w-arrow-head { animation: ob-w-arrow-head 6.5s linear infinite both; }
+.ob-w-cursor { animation: ob-w-cursor 7.2s linear infinite both; }
+.ob-w-tool { animation: ob-w-tool 7.2s linear infinite both; }
+.ob-w-tool-fill { animation: ob-w-tool-fill 7.2s linear infinite both; }
+.ob-w-tool-icon { animation: ob-w-tool-icon 7.2s linear infinite both; }
+.ob-w-formula { animation: ob-w-formula 7.2s linear infinite both; }
+.ob-w-menu { animation: ob-w-menu 7.2s linear infinite both; }
+.ob-w-mitem { animation: ob-w-mitem 7.2s linear infinite both; }
+.ob-w-card { animation: ob-w-card 7.2s linear infinite both; }
+.ob-w-arrow { animation: ob-w-arrow 7.2s linear infinite both; }
 .ob-m-cursor { animation: ob-m-cursor 7.5s linear infinite both; }
 .ob-m-mark { animation: ob-m-mark 7.5s linear infinite both; }
 .ob-m-fill, .ob-m-solid { animation: ob-m-fill 7.5s linear infinite both; }
@@ -534,8 +518,6 @@ const SCENE_CSS = `
   .ob-t-pdf, .ob-t-cursor, .ob-t-chip, .ob-t-menu, .ob-t-ph, .ob-t-empty, .ob-t-k { opacity: 0 !important; }
   .ob-w-tool-icon { color: white !important; }
   .ob-w-formula { background-color: #f8d7e8 !important; color: #3f1d36 !important; }
-  .ob-w-arrow-line { stroke-dashoffset: 0 !important; }
-  .ob-w-arrow-head { opacity: 1 !important; }
   .ob-m-ring { box-shadow: 0 0 0 1.5px color-mix(in oklab, var(--brand) 32%, transparent) !important; }
   .ob-m-formula { background-color: #f8d7e8 !important; color: #3f1d36 !important; }
 }
@@ -555,88 +537,77 @@ function Pointer({ className }: { className?: string }) {
   )
 }
 
-function Line({ width = "100%" }: { width?: string }) {
-  return (
-    <span
-      className="block h-[clamp(2px,0.7cqw,4px)] rounded-full bg-foreground/15"
-      style={{ width }}
-    />
-  )
-}
-
-function DeskStep({ n, formula, className }: { n: number; formula: string; className: string }) {
+function CanvasStep({
+  n,
+  copy,
+  className,
+}: {
+  n: number
+  copy: string
+  className: string
+}) {
   return (
     <article
-      className={`${className} ob-lift flex min-h-0 flex-1 items-center gap-[1.1cqw] overflow-hidden rounded-[12px] border border-border bg-card px-[1.2cqw]`}
+      className={`${className} ob-lift flex min-h-0 flex-1 flex-col justify-center overflow-hidden rounded-[12px] border border-border bg-card px-[1.4cqw] py-[0.9cqw]`}
     >
-      <span className="grid size-[clamp(11px,2.1cqw,16px)] shrink-0 place-items-center rounded-full border border-border text-[clamp(7px,1.25cqw,10px)] font-semibold">
-        {n}
-      </span>
-      <div className="min-w-0 flex-1">
-        <span className="ob-g-math inline-block max-w-full truncate rounded-md px-[0.9cqw] py-[0.35cqw] font-display text-[clamp(8px,1.7cqw,12px)] leading-none font-semibold">
-          {formula}
+      <div className="flex items-center gap-[0.7cqw]">
+        <span className="grid size-[clamp(14px,2.6cqw,20px)] shrink-0 place-items-center rounded-full border border-border text-[clamp(8px,1.3cqw,11px)] font-semibold">
+          {n}
         </span>
-        <span className="mt-[0.55cqw] block h-[clamp(2px,0.45cqw,3px)] w-[76%] rounded-full bg-foreground/15" />
+        <span className="truncate text-[clamp(8px,1.45cqw,12px)] font-semibold text-muted-foreground">Step {n}</span>
       </div>
+      <p className="mt-[0.45cqw] line-clamp-2 text-[clamp(8px,1.4cqw,12px)] leading-snug text-foreground">{copy}</p>
+      <KinematicFormula className="mt-[0.5cqw] inline-block w-fit max-w-full rounded-[8px] bg-secondary px-[0.8cqw] py-[0.32cqw] font-display text-[clamp(8px,1.55cqw,13px)] leading-none font-semibold whitespace-nowrap" />
     </article>
   )
 }
 
 function SceneCanvas() {
   return (
-    <div className="absolute inset-0 flex">
-      <div className="ob-dots relative min-w-0 w-[62%]">
-        <div className="absolute inset-x-[3%] inset-y-[4.5%] flex flex-col gap-[1cqw]">
-          <article className="ob-g-q ob-lift flex min-h-0 flex-[1.28] gap-[1.2cqw] overflow-hidden rounded-[12px] border border-border bg-card p-[1.2cqw]">
-            <div className="flex min-w-0 flex-1 flex-col justify-center">
-              <span className="text-[clamp(6.5px,1.15cqw,9px)] font-semibold tracking-[0.14em] text-muted-foreground uppercase">
-                Question
-              </span>
-              <div className="mt-[0.8cqw] space-y-[0.7cqw]">
-                <Line />
-                <Line width="84%" />
-                <Line width="62%" />
-              </div>
-            </div>
-            <div className="grid w-[30%] shrink-0 place-items-center rounded-[9px] border border-border bg-muted/70">
-              <svg viewBox="0 0 48 32" className="h-[68%] w-[78%]" aria-hidden="true">
-                <path d="M6 27 L24 6 L42 27" fill="none" stroke="url(#ob-g-stroke)" strokeWidth="1.7" />
-                <path d="M24 6 V27 M14 27 H34" stroke="var(--border)" strokeWidth="1.1" />
-                <defs>
-                  <linearGradient id="ob-g-stroke" x1="0" y1="0" x2="1" y2="1">
-                    <stop offset="0%" stopColor="var(--brand-red)" />
-                    <stop offset="100%" stopColor="var(--brand-purple)" />
-                  </linearGradient>
-                </defs>
-              </svg>
-            </div>
+    <div className="absolute inset-0 grid grid-cols-[1.08fr_0.92fr]">
+      <div className="ob-dots relative min-w-0">
+        <div className="absolute inset-[4%_3.5%] flex flex-col gap-[1.1cqw]">
+          <div className="flex items-center gap-[0.7cqw] text-[clamp(8px,1.35cqw,11px)] text-muted-foreground">
+            <span className="size-[clamp(6px,1.1cqw,8px)] rounded-full bg-primary" />
+            Desk
+            <span className="ml-auto rounded-[8px] border border-border bg-card px-[0.8cqw] py-[0.28cqw] text-[clamp(7px,1.2cqw,10px)]">
+              Board 1
+            </span>
+          </div>
+          <article className="ob-g-q ob-lift flex min-h-0 flex-[1.15] flex-col justify-center overflow-hidden rounded-[12px] border border-border bg-card px-[1.4cqw] py-[1cqw]">
+            <span className="text-[clamp(8px,1.4cqw,12px)] font-medium text-muted-foreground">Question</span>
+            <p className="mt-[0.55cqw] line-clamp-3 text-[clamp(9px,1.6cqw,13px)] leading-snug text-foreground">
+              Find the acceleration of a cart moving from rest under a constant force.
+            </p>
           </article>
-          <DeskStep n={1} formula="d sin θ" className="ob-g-s1" />
-          <DeskStep n={2} formula="2π Δ / λ" className="ob-g-s2" />
-          <DeskStep n={3} formula="φ = 0.33" className="ob-g-s3" />
+          <CanvasStep n={1} copy="Use the kinematic relation for constant acceleration." className="ob-g-s1" />
+          <CanvasStep n={2} copy="Substitute the known values and solve." className="ob-g-s2" />
+          <CanvasStep n={3} copy="The cart starts from rest, so the initial velocity is zero." className="ob-g-s3" />
         </div>
       </div>
 
-      <aside className="relative flex w-[38%] min-w-0 flex-col border-l border-border bg-card">
+      <aside className="relative flex min-w-0 flex-col border-l border-border bg-card">
         <div className="flex items-center gap-[1cqw] border-b border-border px-[1.5cqw] py-[1.15cqw]">
-          <TutorAvatar className="size-4 rounded-md sm:size-5" />
-          <span className="truncate text-[clamp(8px,1.65cqw,12px)] font-semibold">Delvin</span>
+          <TutorAvatar className="size-[clamp(18px,4cqw,28px)] rounded-[8px]" />
+          <div className="min-w-0">
+            <p className="truncate text-[clamp(9px,1.7cqw,13px)] leading-none font-semibold">Delvin</p>
+            <p className="mt-[0.3cqw] truncate text-[clamp(7px,1.15cqw,10px)] text-muted-foreground">Your physics study partner</p>
+          </div>
+          <span className="ml-auto size-[clamp(6px,1.1cqw,8px)] shrink-0 rounded-full bg-emerald-500" />
         </div>
 
-        <div className="relative min-h-0 flex-1">
-          <div className="ob-g-bubble absolute inset-x-[1.3cqw] bottom-[0.6cqw]">
-            <div className="bg-brand-gradient ml-auto w-fit max-w-full rounded-[12px] px-[1.4cqw] py-[0.85cqw] text-[clamp(7px,1.35cqw,11px)] leading-none font-medium whitespace-nowrap text-white shadow-sm">
+        <div className="flex min-h-0 flex-1 flex-col justify-end gap-2.5 px-[1.3cqw] pb-[0.6cqw]">
+          <div className="ob-g-bubble flex flex-col items-end gap-1.5">
+            <div className="bg-brand-gradient w-fit max-w-full rounded-[12px] px-[1.3cqw] py-[0.75cqw] text-[clamp(8px,1.45cqw,12px)] leading-none font-medium whitespace-nowrap text-white shadow-sm">
               Solve the problem
             </div>
-            <div className="mt-[0.55cqw] flex justify-end">
-              <span className="inline-flex max-w-full items-center gap-[0.55cqw] rounded-[9px] bg-secondary px-[0.9cqw] py-[0.35cqw] text-[clamp(6.5px,1.2cqw,10px)] font-medium text-secondary-foreground">
-                <FileText className="size-[clamp(8px,1.5cqw,11px)] shrink-0" />
-                <span className="truncate">Serway.pdf</span>
-              </span>
-            </div>
+            <span className="inline-flex max-w-full items-center gap-[0.55cqw] rounded-[8px] bg-secondary px-[0.9cqw] py-[0.35cqw] text-[clamp(7px,1.25cqw,11px)] font-medium text-secondary-foreground">
+              <FileText className="size-[clamp(9px,1.6cqw,12px)] shrink-0" />
+              <span className="truncate">Serway BOOK.pdf</span>
+            </span>
           </div>
-          <div className="ob-g-think absolute bottom-[0.8cqw] left-[1.3cqw] flex items-center gap-[0.7cqw]">
-            <span className="bg-brand-gradient size-[clamp(10px,2cqw,14px)] shrink-0 rounded-[6px]" />
+          <div className="ob-g-think flex items-center gap-2 self-start">
+            <TutorAvatar className="size-[clamp(14px,2.6cqw,18px)] shrink-0 rounded-[8px]" />
             <span className="flex items-center gap-[0.45cqw] rounded-[12px] border border-border bg-background px-[1.1cqw] py-[0.65cqw]">
               <i className="ob-g-dot block size-[clamp(3px,0.55cqw,4px)] rounded-full bg-foreground/70" />
               <i className="ob-g-dot ob-g-dot-2 block size-[clamp(3px,0.55cqw,4px)] rounded-full bg-foreground/70" />
@@ -646,35 +617,32 @@ function SceneCanvas() {
         </div>
 
         <div className="relative px-[1.2cqw] pb-[1.15cqw]">
-          <div className="ob-g-chip absolute bottom-full left-[1.2cqw] mb-[0.45cqw] inline-flex max-w-[calc(100%-2.4cqw)] items-center gap-[0.7cqw] rounded-[9px] border border-border bg-secondary/60 px-[1cqw] py-[0.45cqw] text-[clamp(6.5px,1.2cqw,10px)] font-medium">
-            <FileText className="size-[clamp(8px,1.5cqw,12px)] shrink-0" />
-            <span className="truncate">Serway.pdf</span>
+          <div className="ob-g-chip absolute bottom-full left-[1.2cqw] mb-[0.45cqw] inline-flex max-w-[calc(100%-2.4cqw)] items-center gap-[0.7cqw] rounded-[8px] border border-border bg-secondary px-[1cqw] py-[0.45cqw] text-[clamp(7px,1.25cqw,11px)] font-medium">
+            <FileText className="size-[clamp(9px,1.6cqw,13px)] shrink-0" />
+            <span className="truncate">Serway BOOK.pdf</span>
           </div>
           <div className="flex items-center gap-[0.65cqw] rounded-[12px] border border-border bg-background p-[0.65cqw]">
             <div className="relative shrink-0">
-              <div className="ob-g-menu absolute bottom-full left-0 z-20 mb-[7cqh] w-[24cqw] rounded-[12px] border border-border bg-popover p-[0.45cqw] shadow-xl">
-                <div className="ob-g-item truncate rounded-[8px] px-[0.9cqw] py-[0.65cqw] text-[clamp(6.5px,1.3cqw,10px)] font-semibold">
+              <div className="ob-g-menu absolute bottom-full left-0 z-20 mb-[0.7cqw] w-max rounded-[12px] border border-border bg-popover p-[0.4cqw] shadow-xl">
+                <div className="ob-g-item whitespace-nowrap rounded-[8px] px-[0.8cqw] py-[0.55cqw] text-[clamp(7px,1.35cqw,11px)] font-semibold">
                   Solve the problem
                 </div>
-                <div className="truncate px-[0.9cqw] py-[0.5cqw] text-[clamp(6px,1.15cqw,9px)] font-medium text-muted-foreground">
-                  Extract formulas
-                </div>
               </div>
-              <span className="ob-g-plus relative grid size-[clamp(16px,3.5cqw,24px)] place-items-center overflow-hidden rounded-[8px] bg-secondary text-muted-foreground">
+              <span className="ob-g-plus relative grid size-[clamp(18px,3.8cqw,28px)] place-items-center overflow-hidden rounded-[8px] bg-secondary text-muted-foreground">
                 <span className="ob-g-plus-fill bg-brand-gradient absolute inset-0" />
-                <Plus className="ob-g-plus-icon relative size-[58%]" />
+                <Plus className="ob-g-plus-icon relative size-[52%]" />
               </span>
             </div>
             <div className="relative min-w-0 flex-1">
-              <span className="ob-g-ph block truncate text-[clamp(7px,1.3cqw,11px)] text-muted-foreground">
-                Ask DelvIn
+              <span className="ob-g-ph block truncate text-[clamp(8px,1.4cqw,12px)] text-muted-foreground">
+                Ask about this problem...
               </span>
-              <span className="ob-g-typed absolute inset-0 truncate text-[clamp(7px,1.3cqw,11px)] font-medium">
+              <span className="ob-g-typed absolute inset-0 truncate text-[clamp(8px,1.4cqw,12px)] font-medium">
                 Solve the problem
               </span>
             </div>
-            <span className="ob-g-send bg-brand-gradient grid size-[clamp(16px,3.5cqw,24px)] shrink-0 place-items-center rounded-full text-white">
-              <ArrowUp className="size-[58%]" />
+            <span className="ob-g-send bg-brand-gradient grid size-[clamp(18px,3.8cqw,28px)] shrink-0 place-items-center rounded-full text-white">
+              <ArrowUp className="size-[52%]" />
             </span>
           </div>
         </div>
@@ -700,7 +668,7 @@ function SceneCanvas() {
   )
 }
 
-const TOOLBAR_ICONS = [MousePointer2, Hand, Pencil, Eraser, Type, CircleHelp, Calculator]
+const TOOLBAR_ICONS = [MousePointer2, Hand, Pencil, Type, CircleHelp, Calculator]
 
 function KinematicFormula({ className }: { className?: string }) {
   return (
@@ -711,91 +679,97 @@ function KinematicFormula({ className }: { className?: string }) {
   )
 }
 
+function WandStep({
+  n,
+  copy,
+  formula,
+}: {
+  n: number
+  copy: string
+  formula?: boolean
+}) {
+  return (
+    <article
+      className={`${n === 1 ? "ob-w-step " : ""}ob-lift flex min-h-0 flex-1 flex-col justify-center overflow-visible rounded-[12px] border border-border bg-card px-[1.3cqw] py-[0.8cqw]`}
+    >
+      <div className="flex items-center gap-[0.65cqw]">
+        <span className="grid size-[clamp(14px,2.5cqw,20px)] shrink-0 place-items-center rounded-full border border-border text-[clamp(8px,1.25cqw,11px)] font-semibold">
+          {n}
+        </span>
+        <span className="truncate text-[clamp(8px,1.4cqw,12px)] font-semibold text-muted-foreground">Step {n}</span>
+      </div>
+      <p className="mt-[0.4cqw] line-clamp-2 text-[clamp(8px,1.35cqw,12px)] leading-snug">{copy}</p>
+      {formula ? (
+        <div className="relative mt-[clamp(26px,6.2cqw,36px)] w-fit">
+          <div className="ob-w-menu absolute bottom-[calc(100%+0.45cqw)] left-0 z-20 flex items-center gap-[0.35cqw] rounded-[12px] border border-border bg-popover p-[0.35cqw] text-[clamp(7px,1.25cqw,11px)] leading-none font-semibold whitespace-nowrap shadow-xl">
+            <span className="ob-w-mitem rounded-[8px] px-[0.7cqw] py-[0.35cqw]">Explain</span>
+            <span className="rounded-[8px] px-[0.7cqw] py-[0.35cqw] text-muted-foreground">Save to Formulas</span>
+          </div>
+          <KinematicFormula className="ob-w-formula inline-block rounded-[8px] px-[0.75cqw] py-[0.35cqw] font-display text-[clamp(9px,1.7cqw,14px)] leading-none font-semibold whitespace-nowrap" />
+        </div>
+      ) : (
+        <KinematicFormula className="mt-[0.55cqw] inline-block w-fit rounded-[8px] bg-secondary px-[0.75cqw] py-[0.32cqw] font-display text-[clamp(8px,1.5cqw,13px)] leading-none font-semibold whitespace-nowrap" />
+      )}
+    </article>
+  )
+}
+
 function SceneWand() {
   return (
     <div className="ob-dots absolute inset-0">
       <div className="absolute top-1/2 left-2 z-20 -translate-y-1/2">
-        <div className="ob-lift flex flex-col items-center gap-[0.4cqw] rounded-[10px] border border-border bg-card/95 p-[0.45cqw]">
+        <div className="ob-lift flex flex-col items-center gap-[0.45cqw] rounded-[12px] border border-border bg-card p-[0.5cqw] shadow-lg">
           {TOOLBAR_ICONS.map((Icon, index) =>
-            index === 5 ? (
+            index === 4 ? (
               <span
                 key="explain"
-                className="ob-w-tool relative grid size-[clamp(14px,3cqw,22px)] place-items-center overflow-hidden rounded-[8px]"
+                className="ob-w-tool relative grid size-[clamp(16px,3.2cqw,26px)] place-items-center overflow-hidden rounded-[8px]"
               >
                 <span className="ob-w-tool-fill bg-brand-gradient absolute inset-0 rounded-[8px]" />
-                <CircleHelp className="ob-w-tool-icon relative size-[64%]" />
+                <CircleHelp className="ob-w-tool-icon relative size-[58%]" />
               </span>
             ) : (
               <span
                 key={index}
-                className="grid size-[clamp(14px,3cqw,22px)] place-items-center rounded-[8px] text-muted-foreground"
+                className="grid size-[clamp(16px,3.2cqw,26px)] place-items-center rounded-[8px] text-muted-foreground"
               >
-                <Icon className="size-[58%]" />
+                <Icon className="size-[55%]" />
               </span>
             ),
           )}
         </div>
       </div>
 
-      <article className="ob-lift absolute top-[4.5%] right-[3%] left-[12%] flex flex-col justify-center overflow-hidden rounded-[12px] border border-border bg-card px-[1.5cqw] py-[1.15cqw]">
-        <span className="text-[clamp(6px,1.05cqw,8px)] font-semibold tracking-[0.14em] text-muted-foreground uppercase">
-          Question
-        </span>
-        <div className="mt-[0.65cqw] space-y-[0.5cqw]">
-          <Line width="92%" />
-          <Line width="68%" />
+      <div className="absolute inset-y-[3.5%] right-[2.5%] left-[12%] grid grid-cols-2 gap-[1.2cqw]">
+        <div className="flex min-h-0 flex-col gap-[1cqw]">
+          <article className="ob-lift flex min-h-0 flex-[1.05] flex-col justify-center overflow-hidden rounded-[12px] border border-border bg-card px-[1.3cqw] py-[0.85cqw]">
+            <span className="text-[clamp(8px,1.4cqw,12px)] font-medium text-muted-foreground">Question</span>
+            <p className="mt-[0.45cqw] line-clamp-3 text-[clamp(8px,1.5cqw,13px)] leading-snug">
+              Find the acceleration of a cart moving from rest under a constant force.
+            </p>
+          </article>
+          <WandStep n={1} copy="Use the kinematic relation for constant acceleration." formula />
+          <WandStep n={2} copy="Substitute the known values and solve." />
         </div>
-      </article>
-
-      <article className="ob-w-step ob-lift absolute top-[28%] left-[12%] flex h-[33%] w-[42%] items-center gap-[1cqw] overflow-visible rounded-[12px] border border-border bg-card px-[1.3cqw]">
-        <span className="grid size-[clamp(11px,2cqw,15px)] shrink-0 place-items-center rounded-full border border-border text-[clamp(7px,1.15cqw,9px)] font-semibold">
-          1
-        </span>
-        <div className="relative min-w-0">
-          <div className="ob-w-menu absolute bottom-[calc(100%+0.7cqw)] left-1/2 z-20 flex items-center gap-[1.1cqw] rounded-full border border-black/10 bg-white px-[1.3cqw] py-[0.4cqw] text-[clamp(6.5px,1.2cqw,10px)] leading-none font-semibold whitespace-nowrap text-slate-900 shadow-md">
-            <span className="ob-w-mitem rounded-full px-[0.45cqw] py-[0.15cqw]">Explain</span>
-            <span className="text-slate-700">Save to FormulaBox</span>
+        <div className="relative min-h-0">
+          <div className="absolute inset-x-0 top-[67.4%] flex -translate-y-1/2 justify-end">
+            <article className="ob-w-card ob-lift flex w-[88%] min-w-0 flex-col justify-center overflow-hidden rounded-[12px] border border-border bg-card px-[1.3cqw] py-[1.1cqw]">
+              <p className="text-[clamp(9px,1.6cqw,13px)] font-semibold">Explain</p>
+              <p className="mt-[0.55cqw] text-[clamp(8px,1.35cqw,12px)] leading-snug text-muted-foreground">
+                The equation connects velocity to acceleration over time. Starting from rest means the initial velocity is zero.
+              </p>
+              <div className="mt-[0.8cqw] flex justify-center">
+                <KinematicFormula className="max-w-full rounded-[8px] bg-[#f8d7e8] px-[0.8cqw] py-[0.4cqw] font-display text-[clamp(8px,1.5cqw,13px)] leading-none font-semibold whitespace-nowrap text-[#3f1d36]" />
+              </div>
+            </article>
           </div>
-          <KinematicFormula className="ob-w-formula inline-block rounded-md px-[0.8cqw] py-[0.4cqw] font-display text-[clamp(8px,1.7cqw,13px)] leading-none font-semibold whitespace-nowrap" />
-          <span className="mt-[0.75cqw] block h-[clamp(2px,0.4cqw,3px)] w-[78%] rounded-full bg-foreground/15" />
         </div>
-      </article>
+      </div>
 
-      <article className="ob-lift absolute top-[65%] left-[12%] flex h-[29%] w-[42%] items-center gap-[1cqw] overflow-hidden rounded-[12px] border border-border bg-card px-[1.3cqw]">
-        <span className="grid size-[clamp(11px,2cqw,15px)] shrink-0 place-items-center rounded-full border border-border text-[clamp(7px,1.15cqw,9px)] font-semibold">
-          2
-        </span>
-        <div className="min-w-0 flex-1 space-y-[0.55cqw]">
-          <Line width="86%" />
-          <Line width="54%" />
-        </div>
-      </article>
-
-      <article className="ob-w-card ob-lift absolute top-[52%] right-[3%] bottom-[6%] left-[62%] flex min-w-0 flex-col justify-center overflow-hidden rounded-[12px] border border-border bg-card px-[1.3cqw] py-[1cqw]">
-        <div className="flex items-center gap-[0.7cqw]">
-          <span className="text-[clamp(7px,1.15cqw,9px)] font-semibold text-muted-foreground">1</span>
-          <span className="truncate text-[clamp(7px,1.3cqw,11px)] font-semibold">What the equation says</span>
-        </div>
-        <div className="mt-[0.75cqw] space-y-[0.48cqw]">
-          <Line width="94%" />
-          <Line width="70%" />
-        </div>
-        <div className="mt-[0.8cqw] flex justify-center">
-          <KinematicFormula className="max-w-full truncate rounded-md bg-[#f8d7e8] px-[0.75cqw] py-[0.32cqw] font-display text-[clamp(7px,1.4cqw,11px)] leading-none font-semibold whitespace-nowrap text-slate-900" />
-        </div>
-      </article>
-
-      <svg className="ob-w-arrow pointer-events-none absolute inset-0 z-10 h-full w-full text-foreground" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
-        <line className="ob-w-arrow-line" x1="54" y1="44.5" x2="61.2" y2="51.2" pathLength="1" stroke="currentColor" strokeWidth="1.75" vectorEffect="non-scaling-stroke" strokeLinecap="round" />
+      <svg className="ob-w-arrow pointer-events-none absolute inset-0 z-10 h-full w-full text-foreground" viewBox="0 0 125 100" aria-hidden="true">
+        <line x1="67.69" y1="50.75" x2="74.29" y2="63.79" stroke="currentColor" strokeWidth="2" strokeLinecap="round" vectorEffect="non-scaling-stroke" />
+        <polygon points="75.51,66.20 73.09,64.40 75.49,63.18" fill="currentColor" />
       </svg>
-      <span
-        className="ob-w-arrow-head pointer-events-none absolute z-10 text-foreground"
-        style={{ left: "62%", top: "52%", width: "clamp(9px, 1.8cqw, 13px)", height: "clamp(9px, 1.8cqw, 13px)", transform: "translate(-88%, -50%)" }}
-      >
-        <svg viewBox="0 0 10 10" className="h-full w-full" style={{ transform: "rotate(28deg)", transformOrigin: "88% 50%" }} aria-hidden="true">
-          <path d="M0.8 1 8.8 5 0.8 9" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
-        </svg>
-      </span>
 
       <div className="ob-w-cursor pointer-events-none absolute z-30">
         <Pointer className="h-[clamp(13px,2.6cqw,18px)] w-[clamp(13px,2.6cqw,18px)] drop-shadow-sm" />
@@ -806,11 +780,13 @@ function SceneWand() {
 
 function DatabaseCard({
   label,
+  count,
   icon: Icon,
   className = "",
   badgeClass = "",
 }: {
   label: string
+  count: string
   icon: typeof FunctionSquare
   className?: string
   badgeClass?: string
@@ -818,14 +794,15 @@ function DatabaseCard({
   return (
     <article className={`ob-lift relative flex aspect-square min-w-0 flex-col justify-center rounded-[12px] border border-border bg-card px-[1cqw] ${className}`}>
       <span
-        className="grid size-[clamp(22px,5.2cqw,30px)] place-items-center rounded-[9px] text-white"
+        className="grid size-[clamp(22px,5.2cqw,32px)] place-items-center rounded-[8px] text-white"
         style={{ backgroundColor: "var(--brand-red)" }}
       >
         <Icon className="size-[55%]" />
       </span>
-      <span className="mt-[0.7cqw] block truncate text-[clamp(6.5px,1.15cqw,10px)] leading-none font-semibold">{label}</span>
+      <span className="mt-[0.7cqw] block truncate text-[clamp(7px,1.25cqw,11px)] leading-none font-semibold">{label}</span>
+      <span className="mt-[0.35cqw] block truncate text-[clamp(6px,1cqw,9px)] leading-none text-muted-foreground">{count}</span>
       {badgeClass ? (
-        <span className={`${badgeClass} bg-brand-gradient absolute -top-[0.55cqw] -right-[0.55cqw] grid size-[clamp(11px,2.1cqw,15px)] place-items-center rounded-md text-[clamp(6px,1cqw,8px)] leading-none font-bold text-white shadow-sm`}>
+        <span className={`${badgeClass} bg-brand-gradient absolute -top-[0.55cqw] -right-[0.55cqw] grid size-[clamp(14px,2.4cqw,18px)] place-items-center rounded-[8px] text-[clamp(7px,1.1cqw,9px)] leading-none font-bold text-white shadow-sm`}>
           +1
         </span>
       ) : null}
@@ -836,59 +813,61 @@ function DatabaseCard({
 function SceneMemory() {
   return (
     <div className="absolute inset-0 flex">
-      <aside className="flex w-[35%] shrink-0 flex-col border-r border-border bg-sidebar px-[1.3cqw] py-[1.2cqw]">
-        <div className="flex min-h-0 flex-1 flex-col items-center justify-center rounded-[12px] border border-dashed border-border/80 bg-card/50 px-[1cqw] text-center">
-          <p className="text-[clamp(6.5px,1.15cqw,9px)] font-semibold text-foreground/80">No problem set yet</p>
-          <span className="mt-[0.7cqw] block h-[clamp(2px,0.4cqw,3px)] w-[72%] rounded-full bg-foreground/15" />
-        </div>
-        <p className="mt-[1cqw] mb-[0.7cqw] truncate text-[clamp(5px,0.85cqw,7px)] font-semibold tracking-[0.12em] text-muted-foreground uppercase">
+      <aside className="flex w-[35%] shrink-0 flex-col justify-end border-r border-border bg-sidebar px-[1.4cqw] py-[1.4cqw]">
+        <p className="mb-[1cqw] truncate text-[clamp(7px,1.15cqw,11px)] font-semibold tracking-[0.12em] text-muted-foreground uppercase">
           Personal Database · Memory Box
         </p>
-        <div className="grid shrink-0 grid-cols-2 gap-[0.8cqw]">
-          <DatabaseCard label="Formulas" icon={FunctionSquare} className="ob-m-form" badgeClass="ob-m-plus-f" />
-          <DatabaseCard label="Questions" icon={BookMarked} className="ob-m-sol" badgeClass="ob-m-plus-s" />
+        <div className="grid shrink-0 grid-cols-2 gap-[1cqw]">
+          <DatabaseCard label="Formulas" count="6 saved" icon={FunctionSquare} className="ob-m-form" badgeClass="ob-m-plus-f" />
+          <DatabaseCard label="Questions" count="3 saved" icon={BookMarked} className="ob-m-sol" badgeClass="ob-m-plus-s" />
         </div>
       </aside>
 
       <div className="ob-dots relative min-w-0 flex-1">
         <div className="absolute inset-[5%_3.5%] flex flex-col gap-[1cqw]">
           <span className="ob-m-ring pointer-events-none absolute inset-0 rounded-[14px]" />
-          <article className="ob-lift relative z-[1] flex min-h-0 flex-[1.05] flex-col justify-center overflow-hidden rounded-[12px] border border-border bg-card px-[1.3cqw] py-[0.85cqw]">
+          <article className="ob-lift relative z-[1] flex min-h-0 flex-[1.05] flex-col justify-center overflow-hidden rounded-[12px] border border-border bg-card px-[1.3cqw] py-[0.9cqw]">
             <div className="flex items-start justify-between gap-[1cqw]">
-              <span className="text-[clamp(6px,1.05cqw,8px)] font-semibold tracking-[0.14em] text-muted-foreground uppercase">
-                Question
-              </span>
-              <span className="ob-m-mark relative grid size-[clamp(14px,2.8cqw,20px)] shrink-0 place-items-center overflow-hidden rounded-[7px] bg-popover shadow-sm">
+              <span className="text-[clamp(8px,1.35cqw,12px)] font-medium text-muted-foreground">Question</span>
+              <span className="ob-m-mark relative grid size-[clamp(16px,3cqw,22px)] shrink-0 place-items-center overflow-hidden rounded-[8px] border border-border bg-card shadow-sm">
                 <span className="ob-m-fill bg-brand-gradient absolute inset-0" />
                 <Bookmark className="ob-m-outline relative size-[58%]" />
                 <Bookmark className="ob-m-solid absolute size-[58%] fill-white text-white" />
               </span>
             </div>
-            <div className="mt-[0.55cqw] space-y-[0.4cqw]">
-              <Line width="92%" />
-              <Line width="60%" />
-            </div>
+            <p className="mt-[0.5cqw] line-clamp-3 text-[clamp(8px,1.5cqw,13px)] leading-snug">
+              Find the acceleration of a cart moving from rest under a constant force.
+            </p>
           </article>
-          <article className="ob-lift relative z-[1] flex min-h-0 flex-1 items-center gap-[0.9cqw] overflow-visible rounded-[12px] border border-border bg-card px-[1.2cqw]">
-            <span className="grid size-[clamp(11px,2cqw,15px)] shrink-0 place-items-center rounded-full border border-border text-[clamp(7px,1.15cqw,9px)] font-semibold">
-              1
-            </span>
-            <div className="relative flex w-fit items-center">
-              <div className="ob-m-menu absolute bottom-[calc(100%+0.45cqw)] left-0 z-20 inline-flex items-center justify-center gap-3 rounded-full border border-black/10 bg-white px-[1cqw] py-[0.32cqw] text-[clamp(6px,1.05cqw,9px)] leading-none font-semibold whitespace-nowrap text-slate-900 shadow-md">
-                <span className="inline-flex items-center leading-none">Explain</span>
-                <span className="ob-m-save inline-flex items-center leading-none rounded-full px-[0.45cqw]">Save to Formulas</span>
+          <article className="ob-lift relative z-[1] flex min-h-0 flex-1 flex-col justify-center overflow-visible rounded-[12px] border border-border bg-card px-[1.3cqw] py-[0.8cqw]">
+            <div className="flex items-center gap-[0.65cqw]">
+              <span className="grid size-[clamp(14px,2.5cqw,20px)] shrink-0 place-items-center rounded-full border border-border text-[clamp(8px,1.25cqw,11px)] font-semibold">
+                1
+              </span>
+              <span className="truncate text-[clamp(8px,1.4cqw,12px)] font-semibold text-muted-foreground">Step 1</span>
+            </div>
+            <p className="mt-[0.4cqw] line-clamp-2 text-[clamp(8px,1.35cqw,12px)] leading-snug">
+              Use the kinematic relation for constant acceleration.
+            </p>
+            <div className="relative mt-[clamp(26px,6.2cqw,36px)] w-fit">
+              <div className="ob-m-menu absolute bottom-[calc(100%+0.45cqw)] left-0 z-20 inline-flex items-center gap-[0.35cqw] rounded-[12px] border border-border bg-popover p-[0.35cqw] text-[clamp(7px,1.2cqw,11px)] leading-none font-semibold whitespace-nowrap shadow-xl">
+                <span className="rounded-[8px] px-[0.65cqw] py-[0.32cqw]">Explain</span>
+                <span className="ob-m-save rounded-[8px] px-[0.65cqw] py-[0.32cqw] text-muted-foreground">Save to Formulas</span>
               </div>
-              <KinematicFormula className="ob-m-formula inline-block rounded-md px-[0.65cqw] py-[0.3cqw] font-display text-[clamp(7.5px,1.45cqw,12px)] leading-none font-semibold whitespace-nowrap" />
+              <KinematicFormula className="ob-m-formula inline-block rounded-[8px] px-[0.7cqw] py-[0.32cqw] font-display text-[clamp(8px,1.55cqw,13px)] leading-none font-semibold whitespace-nowrap" />
             </div>
           </article>
-          <article className="ob-lift relative z-[1] flex min-h-0 flex-1 items-center gap-[0.9cqw] overflow-hidden rounded-[12px] border border-border bg-card px-[1.2cqw]">
-            <span className="grid size-[clamp(11px,2cqw,15px)] shrink-0 place-items-center rounded-full border border-border text-[clamp(7px,1.15cqw,9px)] font-semibold">
-              2
-            </span>
-            <div className="min-w-0 flex-1 space-y-[0.4cqw]">
-              <Line width="82%" />
-              <Line width="50%" />
+          <article className="ob-lift relative z-[1] flex min-h-0 flex-1 flex-col justify-center overflow-hidden rounded-[12px] border border-border bg-card px-[1.3cqw] py-[0.8cqw]">
+            <div className="flex items-center gap-[0.65cqw]">
+              <span className="grid size-[clamp(14px,2.5cqw,20px)] shrink-0 place-items-center rounded-full border border-border text-[clamp(8px,1.25cqw,11px)] font-semibold">
+                2
+              </span>
+              <span className="truncate text-[clamp(8px,1.4cqw,12px)] font-semibold text-muted-foreground">Step 2</span>
             </div>
+            <p className="mt-[0.4cqw] line-clamp-2 text-[clamp(8px,1.35cqw,12px)] leading-snug">
+              Substitute the known values and solve.
+            </p>
+            <KinematicFormula className="mt-[0.55cqw] inline-block w-fit rounded-[8px] bg-secondary px-[0.7cqw] py-[0.3cqw] font-display text-[clamp(8px,1.45cqw,12px)] leading-none font-semibold whitespace-nowrap" />
           </article>
         </div>
       </div>
@@ -913,7 +892,7 @@ function TypeStep({
 }) {
   return (
     <span className={`ob-t-k ob-t-k${step} absolute inset-0 overflow-hidden`}>
-      <span className="ml-auto flex h-full w-max min-w-full items-center text-[clamp(5px,0.85cqw,7.5px)] leading-none font-medium whitespace-nowrap">
+      <span className="ml-auto flex h-full w-max min-w-full items-center text-[clamp(8px,1.55cqw,13px)] leading-none font-medium whitespace-nowrap">
         {before}
         {token ? <span className="ob-t-hl">{token}</span> : null}
         <i className="ob-t-caret" />
@@ -925,113 +904,82 @@ function TypeStep({
 
 function SceneTasks() {
   return (
-    <div className="absolute inset-0 flex">
-      <aside className="flex w-[30%] shrink-0 flex-col border-r border-border bg-sidebar px-[1.1cqw] py-[1cqw]">
-        <p className="truncate text-[clamp(5px,0.82cqw,7px)] font-semibold tracking-[0.12em] text-muted-foreground uppercase">
+    <div className="absolute inset-0 grid grid-cols-[0.88fr_1.12fr]">
+      <aside className="flex min-w-0 flex-col border-r border-border bg-secondary/25 px-[1.6cqw] py-[1.5cqw]">
+        <p className="mb-[1.1cqw] text-[clamp(8px,1.45cqw,12px)] font-bold tracking-wide text-muted-foreground uppercase">
           Task Tracker
         </p>
-        <div className="mt-[0.65cqw] rounded-[12px] border border-border bg-card px-[0.8cqw] py-[0.55cqw]">
-          <div className="flex items-center justify-between gap-[0.4cqw]">
-            <span className="truncate text-[clamp(5px,0.85cqw,7.5px)] font-medium text-muted-foreground">Session progress</span>
-            <span className="shrink-0 text-[clamp(5px,0.85cqw,7.5px)] font-semibold text-primary tabular-nums">0%</span>
+        <div className="relative">
+          <div className="ob-t-empty absolute inset-0 flex flex-col items-center justify-center rounded-[12px] border border-dashed border-border/80 bg-card/60 px-[1cqw] text-center">
+            <p className="text-[clamp(8px,1.4cqw,12px)] font-semibold text-foreground/80">No problem set yet</p>
           </div>
-          <div className="mt-[0.4cqw] h-[clamp(3px,0.65cqw,5px)] overflow-hidden rounded-full bg-secondary">
-            <div className="h-full w-0 rounded-full bg-brand-gradient" />
-          </div>
-        </div>
-        <div className="mt-[0.55cqw] flex flex-nowrap items-center gap-x-[0.55cqw] text-[clamp(4.5px,0.72cqw,6.5px)] leading-none text-muted-foreground">
-          <span className="inline-flex items-center gap-[0.28cqw]">
-            <i className="size-[clamp(3.5px,0.65cqw,5px)] shrink-0 rounded-full bg-emerald-500" />
-            Completed
-          </span>
-          <span className="inline-flex items-center gap-[0.28cqw]">
-            <i className="size-[clamp(3.5px,0.65cqw,5px)] shrink-0 rounded-full bg-red-500" />
-            Needs Review
-          </span>
-          <span className="inline-flex items-center gap-[0.28cqw]">
-            <i className="size-[clamp(3.5px,0.65cqw,5px)] shrink-0 rounded-full bg-muted-foreground/70" />
-            Skipped
-          </span>
-        </div>
-        <div className="relative mt-[0.6cqw]">
-          <div className="ob-t-empty absolute inset-0 flex flex-col items-center justify-center rounded-[12px] border border-dashed border-border/80 bg-card/50 px-[0.7cqw] text-center">
-            <p className="text-[clamp(5.5px,0.95cqw,8px)] font-semibold text-foreground/80">No problem set yet</p>
-            <span className="mt-[0.45cqw] block h-[2px] w-[68%] rounded-full bg-foreground/15" />
-          </div>
-          <article className="ob-t-card relative flex flex-col justify-center overflow-hidden rounded-[12px] border border-border bg-card px-[0.7cqw] py-[0.55cqw]">
-            <div className="flex items-start gap-[0.35cqw]">
-              <ChevronDown className="mt-[0.15cqw] size-[clamp(7px,1.3cqw,10px)] shrink-0 text-muted-foreground" />
-              <div className="min-w-0 flex-1">
-                <p className="truncate text-[clamp(4.5px,0.72cqw,6.5px)] text-muted-foreground">Serway BOOK.pdf</p>
-                <p className="truncate text-[clamp(6px,1.05cqw,8.5px)] leading-tight font-semibold">Chapter 24</p>
-                <p className="text-[clamp(4.5px,0.78cqw,7px)] text-muted-foreground">0/5 completed</p>
+          <div className="ob-t-card">
+            <article className="rounded-[12px] border border-border/80 bg-card p-[1.2cqw] shadow-[0_8px_24px_-18px_rgba(38,18,39,0.32)]">
+              <p className="text-[clamp(8px,1.35cqw,11px)] text-muted-foreground">Serway BOOK.pdf</p>
+              <h3 className="mt-[0.35cqw] text-[clamp(11px,2cqw,14px)] font-semibold">Chapter 24</h3>
+              <p className="mt-[0.3cqw] text-[clamp(8px,1.4cqw,12px)] text-muted-foreground">0/5 completed</p>
+              <div className="mt-[0.9cqw] flex flex-wrap gap-[0.55cqw]">
+                {["Q1", "Q2", "Q3", "Q4", "Q5"].map((label) => (
+                  <span
+                    key={label}
+                    className="grid size-[clamp(22px,4.6cqw,32px)] place-items-center rounded-[8px] border border-border bg-background text-[clamp(8px,1.35cqw,11px)] font-semibold text-foreground"
+                  >
+                    {label}
+                  </span>
+                ))}
               </div>
-              <Trash2 className="size-[clamp(6px,1.1cqw,9px)] shrink-0 text-muted-foreground/70" />
+            </article>
+            <div className="mt-[1.1cqw] flex items-center gap-[0.6cqw] text-[clamp(8px,1.35cqw,11px)] text-muted-foreground">
+              <span className="size-[clamp(6px,1.1cqw,8px)] shrink-0 rounded-full bg-emerald-500" />
+              5 questions ready
             </div>
-            <div className="mt-[0.45cqw] grid grid-cols-5 gap-[0.3cqw]">
-              {["Q1", "Q2", "Q3", "Q4", "Q5"].map((label) => (
-                <span
-                  key={label}
-                  className="grid h-[clamp(13px,2.6cqw,18px)] place-items-center rounded-[4px] border border-border text-[clamp(4.5px,0.72cqw,7px)] font-semibold text-muted-foreground tabular-nums"
-                >
-                  {label}
-                </span>
-              ))}
-            </div>
-          </article>
+          </div>
         </div>
       </aside>
 
-      <div className="ob-dots relative min-w-0 w-[32%]" />
-
-      <aside className="relative flex w-[38%] min-w-0 flex-col border-l border-border bg-card">
-        <div className="flex items-center gap-[0.8cqw] border-b border-border px-[1.2cqw] py-[0.85cqw]">
-          <TutorAvatar className="size-4 shrink-0 rounded-md" />
-          <span className="truncate text-[clamp(7px,1.35cqw,11px)] font-semibold">Delvin</span>
+      <aside className="relative flex min-w-0 flex-col bg-card">
+        <div className="flex items-center gap-[0.9cqw] border-b border-border px-[1.4cqw] py-[1.1cqw]">
+          <TutorAvatar className="size-[clamp(22px,4.4cqw,28px)] shrink-0 rounded-[8px]" />
+          <div className="min-w-0">
+            <p className="truncate text-[clamp(10px,1.8cqw,13px)] leading-none font-semibold">Delvin</p>
+            <p className="mt-[0.3cqw] truncate text-[clamp(8px,1.3cqw,10px)] text-muted-foreground">Your physics study partner</p>
+          </div>
+          <span className="ml-auto size-[clamp(6px,1.1cqw,8px)] shrink-0 rounded-full bg-emerald-500" />
         </div>
         <div className="relative min-h-0 flex-1 overflow-hidden">
-          <div className="absolute inset-x-[0.9cqw] bottom-[0.4cqw] flex flex-col gap-[0.45cqw]">
-            <div className="ob-t-user ml-auto flex w-full flex-col items-end">
-              <div className="bg-brand-gradient max-w-full rounded-2xl rounded-br-md px-[0.9cqw] py-[0.5cqw] text-[clamp(5px,0.9cqw,8px)] leading-snug font-medium text-white shadow-sm">
+          <div className="absolute inset-x-[1.3cqw] bottom-[0.6cqw] flex flex-col gap-[0.7cqw]">
+            <div className="ob-t-user ml-auto flex w-full max-w-[92%] flex-col items-end">
+              <div className="bg-brand-gradient max-w-full rounded-[12px] px-[1.1cqw] py-[0.7cqw] text-[clamp(9px,1.65cqw,13px)] leading-snug font-medium text-white shadow-sm">
                 Add these questions from Section 24: 1 2 3 4 5
               </div>
-              <span className="mt-[0.3cqw] inline-flex max-w-full items-center gap-[0.35cqw] rounded-[8px] bg-secondary px-[0.55cqw] py-[0.22cqw] text-[clamp(4.5px,0.78cqw,7px)] font-medium text-secondary-foreground">
-                <FileText className="size-[clamp(7px,1.2cqw,10px)] shrink-0" />
+              <span className="mt-[0.4cqw] inline-flex max-w-full items-center gap-[0.45cqw] rounded-[8px] border border-border bg-secondary px-[0.8cqw] py-[0.35cqw] text-[clamp(8px,1.3cqw,11px)] font-medium text-secondary-foreground">
+                <FileText className="size-[clamp(10px,1.7cqw,14px)] shrink-0" />
                 <span className="truncate">Serway BOOK.pdf</span>
               </span>
             </div>
-            <div className="ob-t-reply flex items-start gap-[0.45cqw]">
-              <TutorAvatar className="size-3.5 shrink-0 rounded-md sm:size-4" />
-              <div className="min-w-0 rounded-[12px] border border-border bg-background px-[0.7cqw] py-[0.45cqw] shadow-sm">
-                <p className="text-[clamp(5px,0.88cqw,8px)] leading-snug">5 questions added to Chapter 24.</p>
-                <p className="mt-[0.3cqw] flex flex-wrap items-center gap-[0.3cqw]">
-                  <span className="inline-flex items-center rounded-full border border-primary/25 bg-primary/10 px-[0.5cqw] py-[0.12cqw] text-[clamp(4.5px,0.78cqw,7px)] leading-none font-semibold text-primary">
-                    Start question 1
-                  </span>
-                  <span className="text-[clamp(6px,1cqw,8px)] leading-none text-muted-foreground">?</span>
-                </p>
-              </div>
+            <div className="ob-t-reply max-w-[92%] rounded-[12px] border border-border bg-background px-[1.1cqw] py-[0.75cqw] text-[clamp(9px,1.6cqw,13px)] leading-snug shadow-sm">
+              5 questions added to Chapter 24. Start question 1?
             </div>
           </div>
         </div>
-        <div className="relative px-[0.9cqw] pb-[0.85cqw]">
-          <div className="ob-t-chip absolute bottom-full left-[0.9cqw] mb-[0.35cqw] inline-flex max-w-[calc(100%-1.8cqw)] items-center gap-[0.4cqw] rounded-[8px] border border-border bg-secondary/60 px-[0.6cqw] py-[0.28cqw] text-[clamp(4.5px,0.8cqw,7.5px)] font-medium">
-            <FileText className="size-[clamp(7px,1.2cqw,10px)] shrink-0" />
+        <div className="relative px-[1.2cqw] pb-[1.1cqw]">
+          <div className="ob-t-chip absolute bottom-full left-[1.2cqw] mb-[0.5cqw] inline-flex max-w-[calc(100%-2.4cqw)] items-center gap-[0.5cqw] rounded-[8px] border border-border bg-secondary px-[0.85cqw] py-[0.4cqw] text-[clamp(8px,1.35cqw,11px)] font-medium">
+            <FileText className="size-[clamp(11px,1.8cqw,14px)] shrink-0" />
             <span className="truncate">Serway BOOK.pdf</span>
           </div>
-          <div className="flex items-center gap-[0.45cqw] rounded-[12px] border border-border bg-background p-[0.45cqw]">
+          <div className="flex items-center gap-[0.6cqw] rounded-[12px] border border-border bg-background p-[0.55cqw]">
             <div className="relative shrink-0">
-              <div className="ob-t-menu absolute bottom-[calc(100%+0.7cqw)] left-0 z-20 w-[26cqw] rounded-[10px] border border-border bg-popover p-[0.35cqw] shadow-xl">
-                <div className="ob-t-item truncate rounded-[6px] px-[0.55cqw] py-[0.4cqw] text-[clamp(5px,0.9cqw,8px)] font-semibold whitespace-nowrap">
+              <div className="ob-t-menu absolute bottom-[calc(100%+0.7cqw)] left-0 z-20 w-max rounded-[12px] border border-border bg-popover p-[0.4cqw] shadow-xl">
+                <div className="ob-t-item rounded-[8px] px-[0.8cqw] py-[0.5cqw] text-[clamp(8px,1.45cqw,12px)] font-semibold whitespace-nowrap">
                   Section questions
                 </div>
               </div>
-              <span className="ob-t-plus grid size-[clamp(14px,2.8cqw,20px)] place-items-center rounded-[8px] bg-secondary text-muted-foreground">
-                <Plus className="size-[58%]" />
+              <span className="ob-t-plus grid size-[clamp(22px,4.2cqw,32px)] place-items-center rounded-[8px] bg-secondary text-muted-foreground">
+                <Plus className="size-[52%]" />
               </span>
             </div>
-            <div className="relative min-w-0 flex-1">
-              <span className="ob-t-ph block text-[clamp(5px,0.88cqw,8px)] leading-none text-muted-foreground">Ask DelvIn</span>
+            <div className="relative min-w-0 flex-1 overflow-hidden">
+              <span className="ob-t-ph block truncate text-[clamp(8px,1.5cqw,12px)] leading-none text-muted-foreground">Section questions</span>
               <TypeStep step={0} before="Add these questions from Section [X]: [Y, Z]" />
               <TypeStep step={1} before="Add these questions from Section " token="[X]" after=": [Y, Z]" />
               <TypeStep step={2} before="Add these questions from Section " after=": [Y, Z]" />
@@ -1045,8 +993,8 @@ function SceneTasks() {
               <TypeStep step={10} before="Add these questions from Section 24: 1 2 3 4" />
               <TypeStep step={11} before="Add these questions from Section 24: 1 2 3 4 5" />
             </div>
-            <span className="ob-t-send bg-brand-gradient grid size-[clamp(14px,2.8cqw,20px)] shrink-0 place-items-center rounded-full text-white">
-              <ArrowUp className="size-[58%]" />
+            <span className="ob-t-send bg-brand-gradient grid size-[clamp(22px,4.2cqw,32px)] shrink-0 place-items-center rounded-full text-white">
+              <ArrowUp className="size-[52%]" />
             </span>
           </div>
         </div>
@@ -1067,249 +1015,54 @@ function SceneTasks() {
   )
 }
 
-const READY_CHIPS: Array<{ label: string; tone: "done" | "review" | "skip" }> = [
-  { label: "Q11", tone: "done" },
-  { label: "Q12", tone: "done" },
-  { label: "Q13", tone: "done" },
-  { label: "Q14", tone: "review" },
-  { label: "Q15", tone: "review" },
-  { label: "Q16", tone: "done" },
-  { label: "Q17", tone: "review" },
-  { label: "Q18", tone: "done" },
-  { label: "Q19", tone: "done" },
-  { label: "Q20", tone: "skip" },
+const FINALE_SYMBOLS = [
+  { value: "\u222b", className: "left-[16%] top-[24%]", delay: "0s", duration: "5.5s", tone: "text-foreground/30" },
+  { value: "\u0394", className: "left-[34%] top-[15%]", delay: "0.7s", duration: "6.5s", tone: "text-primary/40" },
+  { value: "\u221e", className: "left-[52%] top-[12%]", delay: "2.1s", duration: "6.5s", tone: "text-foreground/30" },
+  { value: "\u03a3", className: "right-[20%] top-[22%]", delay: "1.4s", duration: "7.5s", tone: "text-foreground/30" },
+  { value: "\u03c0", className: "right-[13%] top-[48%]", delay: "0.35s", duration: "5.5s", tone: "text-primary/40" },
+  { value: "\u03b8", className: "right-[28%] bottom-[18%]", delay: "1.05s", duration: "6.5s", tone: "text-foreground/30" },
+  { value: "\u03bb", className: "left-[18%] bottom-[23%]", delay: "1.75s", duration: "7.5s", tone: "text-primary/40" },
+  { value: "v\u2080", className: "left-[8%] top-[51%]", delay: "0.9s", duration: "5.5s", tone: "text-foreground/30" },
+  { value: "\u03a9", className: "left-[39%] bottom-[14%]", delay: "1.3s", duration: "6.5s", tone: "text-primary/40" },
 ]
-
-const CHIP_TONE = {
-  done: "bg-emerald-500 text-white",
-  review: "bg-red-500 text-white",
-  skip: "bg-muted-foreground/55 text-white",
-}
-
-function ReadyCard({
-  lines,
-  formula,
-  purple = false,
-  diagram,
-}: {
-  lines: string[]
-  formula?: string
-  purple?: boolean
-  diagram?: "slit" | "gauss"
-}) {
-  return (
-    <article className="flex min-h-0 flex-1 items-center gap-[0.4cqw] overflow-hidden rounded-[12px] border border-border bg-card px-[0.6cqw] py-[0.3cqw]">
-      <div className="flex min-w-0 flex-1 flex-col justify-center gap-[0.28cqw]">
-        {lines.map((width, index) => (
-          <Line key={index} width={width} />
-        ))}
-        {formula ? (
-          <span
-            className={`mt-[0.08cqw] inline-block w-fit max-w-full truncate rounded-[6px] px-[0.4cqw] py-[0.12cqw] font-display text-[clamp(4.5px,0.75cqw,7.5px)] leading-none font-semibold whitespace-nowrap ${
-              purple
-                ? "bg-[color-mix(in_oklab,var(--brand-purple)_24%,var(--card))] text-[color-mix(in_oklab,var(--brand-purple)_78%,var(--foreground))]"
-                : "bg-[#f8d7e8] text-[#3f1d36]"
-            }`}
-          >
-            {formula}
-          </span>
-        ) : null}
-      </div>
-      {diagram ? (
-        <span className="grid h-[clamp(16px,5.2cqh,26px)] w-[30%] shrink-0 place-items-center rounded-[6px] border border-border bg-muted/70">
-          {diagram === "slit" ? (
-            <svg viewBox="0 0 40 26" className="h-[72%] w-[80%]" aria-hidden="true">
-              <path d="M4 22 L20 5 L36 22" fill="none" stroke="url(#ob-r-slit)" strokeWidth="1.4" />
-              <path d="M20 5 V22 M12 22 H28" stroke="var(--border)" strokeWidth="1" />
-              <defs>
-                <linearGradient id="ob-r-slit" x1="0" y1="0" x2="1" y2="1">
-                  <stop offset="0%" stopColor="var(--brand-red)" />
-                  <stop offset="100%" stopColor="var(--brand-purple)" />
-                </linearGradient>
-              </defs>
-            </svg>
-          ) : (
-            <svg viewBox="0 0 40 26" className="h-[72%] w-[80%]" aria-hidden="true">
-              <ellipse cx="20" cy="13" rx="14" ry="8" fill="none" stroke="var(--brand-purple)" strokeWidth="1.2" />
-              <circle cx="15" cy="13" r="2.1" fill="var(--brand-red)" />
-              <circle cx="25" cy="13" r="2.1" fill="var(--brand)" />
-            </svg>
-          )}
-        </span>
-      ) : null}
-    </article>
-  )
-}
-
-function ReadyUser({ text, file }: { text: string; file: string }) {
-  return (
-    <div className="ml-auto flex w-full max-w-[98%] flex-col items-end">
-      <div className="bg-brand-gradient max-w-full truncate rounded-[10px] rounded-br-[4px] px-[0.65cqw] py-[0.26cqw] text-[clamp(4.5px,0.72cqw,7px)] leading-none font-medium whitespace-nowrap text-white">
-        {text}
-      </div>
-      <span className="mt-[0.16cqw] inline-flex max-w-full items-center gap-[0.22cqw] rounded-[5px] bg-secondary px-[0.35cqw] py-[0.1cqw] text-[clamp(3.5px,0.55cqw,5.5px)] leading-none font-medium text-secondary-foreground">
-        <FileText className="size-[clamp(6px,0.95cqw,8px)] shrink-0" />
-        <span className="truncate">{file}</span>
-      </span>
-    </div>
-  )
-}
-
-function ReadyReply({ lines }: { lines: number }) {
-  return (
-    <div className="flex min-w-0 items-start gap-[0.3cqw]">
-      <TutorAvatar className="size-[clamp(8px,1.5cqw,12px)] shrink-0 rounded-[5px]" />
-      <div className="flex min-w-0 flex-1 flex-col justify-center gap-[0.26cqw] rounded-[10px] border border-border bg-background px-[0.5cqw] py-[0.28cqw]">
-        {Array.from({ length: lines }, (_, index) => (
-          <Line key={index} width={index === lines - 1 ? "58%" : "94%"} />
-        ))}
-      </div>
-    </div>
-  )
-}
 
 function SceneReady() {
   return (
-    <div className="absolute inset-0 flex overflow-hidden">
-      <aside className="ob-r-side flex w-[24%] shrink-0 flex-col justify-between overflow-hidden border-r border-border bg-sidebar px-[0.7cqw] py-[0.55cqw]">
-        <div>
-        <div className="bg-brand-gradient flex items-center justify-center gap-[0.3cqw] rounded-[8px] py-[0.42cqw] text-[clamp(5px,0.82cqw,7.5px)] leading-none font-semibold whitespace-nowrap text-white">
-          <Plus className="size-[clamp(7px,1.15cqw,10px)] shrink-0" />
-          New Session
+    <div className="ob-dots absolute inset-0 flex items-center justify-center">
+      <img
+        src="/Desk.png"
+        alt=""
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 size-full scale-105 object-cover opacity-35 blur-[3px]"
+      />
+      <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-background/55" />
+      {FINALE_SYMBOLS.map((symbol) => (
+        <span
+          key={symbol.value}
+          aria-hidden="true"
+          className={`ob-f-float pointer-events-none absolute font-display text-[clamp(16px,3.6cqw,24px)] ${symbol.className} ${symbol.tone}`}
+          style={{ "--ob-delay": symbol.delay, "--ob-dur": symbol.duration } as CSSProperties}
+        >
+          {symbol.value}
+        </span>
+      ))}
+      <div className="relative z-10 flex flex-col items-center justify-center gap-[1.2cqw] text-center">
+        <div
+          aria-hidden="true"
+          className="absolute top-[38%] left-1/2 -z-10 size-[clamp(120px,28cqw,180px)] -translate-x-1/2 -translate-y-1/2 rounded-full blur-xl"
+          style={{
+            background:
+              "radial-gradient(ellipse at center, color-mix(in oklab, var(--brand) 30%, transparent) 0%, color-mix(in oklab, var(--brand-purple) 20%, transparent) 42%, transparent 72%)",
+          }}
+        />
+        <div className="ob-f-float" style={{ "--ob-dur": "3.5s", "--ob-delay": "0s" } as CSSProperties}>
+          <TutorAvatar className="size-[clamp(72px,18cqw,112px)] rounded-[12px]" />
         </div>
-        <p className="mt-[0.45cqw] truncate text-[clamp(4px,0.62cqw,6px)] font-semibold tracking-[0.12em] text-muted-foreground uppercase">
-          My Sessions
+        <p className="font-display text-[clamp(12px,2.4cqw,15px)] font-medium tracking-wide text-foreground/85">
+          Your visual study desk
         </p>
-        <div className="mt-[0.28cqw] space-y-[0.32cqw]">
-          <div className="flex items-center gap-[0.35cqw]">
-            <i className="size-[clamp(3px,0.5cqw,4.5px)] shrink-0 rounded-full bg-foreground/25" />
-            <Line width="70%" />
-          </div>
-          <div className="flex items-center gap-[0.35cqw]">
-            <i className="bg-brand-gradient size-[clamp(3px,0.5cqw,4.5px)] shrink-0 rounded-full" />
-            <Line width="86%" />
-          </div>
-        </div>
-        </div>
-
-        <div>
-        <p className="truncate text-[clamp(4px,0.62cqw,6px)] font-semibold tracking-[0.12em] text-muted-foreground uppercase">
-          Task Tracker
-        </p>
-        <div className="mt-[0.28cqw] rounded-[10px] border border-border bg-card px-[0.5cqw] py-[0.32cqw]">
-          <div className="flex items-center justify-between gap-[0.3cqw]">
-            <span className="truncate text-[clamp(4px,0.68cqw,6.5px)] font-medium text-muted-foreground">Session progress</span>
-            <span className="shrink-0 text-[clamp(4px,0.68cqw,6.5px)] font-semibold text-primary tabular-nums">78%</span>
-          </div>
-          <div className="mt-[0.28cqw] h-[clamp(3px,0.5cqw,4.5px)] overflow-hidden rounded-full bg-secondary">
-            <div className="bg-brand-gradient h-full w-[78%] rounded-full" />
-          </div>
-        </div>
-        <div className="mt-[0.35cqw] flex flex-nowrap items-center gap-x-[0.35cqw] text-[clamp(3.5px,0.5cqw,5.5px)] leading-none text-muted-foreground">
-          <span className="inline-flex items-center gap-[0.18cqw]"><i className="size-[clamp(3px,0.42cqw,4.5px)] shrink-0 rounded-full bg-emerald-500" />Done</span>
-          <span className="inline-flex items-center gap-[0.18cqw]"><i className="size-[clamp(3px,0.42cqw,4.5px)] shrink-0 rounded-full bg-red-500" />Review</span>
-          <span className="inline-flex items-center gap-[0.18cqw]"><i className="size-[clamp(3px,0.42cqw,4.5px)] shrink-0 rounded-full bg-muted-foreground/55" />Skip</span>
-        </div>
-
-        <article className="mt-[0.4cqw] shrink-0 overflow-hidden rounded-[12px] border border-border bg-card px-[0.45cqw] py-[0.35cqw]">
-          <div className="flex items-center justify-between gap-[0.3cqw]">
-            <span className="truncate text-[clamp(5px,0.85cqw,7.5px)] leading-none font-semibold">Chapter 24</span>
-            <span className="shrink-0 text-[clamp(3.5px,0.58cqw,5.5px)] text-muted-foreground tabular-nums">7/10</span>
-          </div>
-          <div className="mt-[0.35cqw] grid grid-cols-5 gap-[0.22cqw]">
-            {READY_CHIPS.map((chip) => (
-              <span
-                key={chip.label}
-                className={`grid aspect-[1.35] place-items-center rounded-[3px] text-[clamp(3.5px,0.52cqw,5.5px)] leading-none font-semibold tabular-nums ${CHIP_TONE[chip.tone]}`}
-              >
-                {chip.label}
-              </span>
-            ))}
-          </div>
-        </article>
-        </div>
-
-        <div>
-        <p className="truncate text-[clamp(3.5px,0.55cqw,5.5px)] font-semibold tracking-[0.08em] text-muted-foreground uppercase">
-          Personal Database · Memory Box
-        </p>
-        <div className="mt-[0.28cqw] grid grid-cols-2 gap-[0.35cqw]">
-          <article className="flex aspect-square min-w-0 flex-col justify-center overflow-hidden rounded-[12px] border border-border bg-card px-[0.4cqw]">
-            <span
-              className="grid size-[clamp(12px,2.4cqw,16px)] place-items-center rounded-[6px] text-white"
-              style={{ backgroundColor: "var(--brand-red)" }}
-            >
-              <FunctionSquare className="size-[55%]" />
-            </span>
-            <span className="mt-[0.22cqw] truncate text-[clamp(4px,0.65cqw,6.5px)] leading-none font-semibold">Formulas</span>
-            <span className="mt-[0.16cqw] truncate text-[clamp(3.5px,0.52cqw,5.5px)] leading-none text-muted-foreground">6 items</span>
-            <span className="mt-[0.28cqw] block"><Line width="78%" /></span>
-          </article>
-          <article className="flex aspect-square min-w-0 flex-col justify-center overflow-hidden rounded-[12px] border border-border bg-card px-[0.4cqw]">
-            <span
-              className="grid size-[clamp(12px,2.4cqw,16px)] place-items-center rounded-[6px] text-white"
-              style={{ backgroundColor: "var(--brand-red)" }}
-            >
-              <BookMarked className="size-[55%]" />
-            </span>
-            <span className="mt-[0.22cqw] truncate text-[clamp(4px,0.65cqw,6.5px)] leading-none font-semibold">Questions</span>
-            <span className="mt-[0.16cqw] truncate text-[clamp(3.5px,0.52cqw,5.5px)] leading-none text-muted-foreground">3 items</span>
-            <span className="mt-[0.28cqw] block"><Line width="64%" /></span>
-          </article>
-        </div>
-        </div>
-      </aside>
-
-      <div className="ob-r-desk ob-dots flex min-w-0 w-[48%] gap-[0.55cqw] overflow-hidden p-[0.6cqw]">
-        <div className="flex min-w-0 flex-1 flex-col gap-[0.45cqw]">
-          <ReadyCard lines={["90%", "64%"]} diagram="slit" />
-          <ReadyCard lines={["84%", "52%"]} formula="d sin θ" />
-          <ReadyCard lines={["78%"]} formula="Δφ" />
-          <ReadyCard lines={["88%", "70%", "46%"]} />
-        </div>
-        <div className="flex min-w-0 flex-1 flex-col gap-[0.45cqw]">
-          <ReadyCard lines={["86%", "58%"]} diagram="gauss" />
-          <ReadyCard lines={["80%", "48%"]} formula="Φ = Q/ε" purple />
-          <ReadyCard lines={["74%"]} formula="Φ = 0" />
-          <ReadyCard lines={["92%", "66%", "40%"]} />
-        </div>
       </div>
-
-      <aside className="ob-r-chat flex w-[28%] min-w-0 flex-col overflow-hidden border-l border-border bg-card">
-        <div className="flex items-center gap-[0.4cqw] border-b border-border px-[0.65cqw] py-[0.4cqw]">
-          <TutorAvatar className="ob-r-avatar size-[clamp(11px,2cqw,15px)] shrink-0 rounded-[6px]" />
-          <span className="min-w-0 flex-1 truncate text-[clamp(5.5px,0.95cqw,8.5px)] font-semibold">Delvin</span>
-          <span className="flex shrink-0 items-center rounded-full border border-border bg-secondary p-px">
-            <span className="bg-brand-gradient rounded-full px-[0.4cqw] py-[0.12cqw] text-[clamp(3.5px,0.55cqw,5.5px)] leading-none font-semibold whitespace-nowrap text-white">
-              Detailed
-            </span>
-            <span className="px-[0.35cqw] py-[0.12cqw] text-[clamp(3.5px,0.55cqw,5.5px)] leading-none font-medium whitespace-nowrap text-muted-foreground">
-              Socratic
-            </span>
-          </span>
-        </div>
-        <div className="flex min-h-0 flex-1 flex-col justify-between overflow-hidden px-[0.6cqw] py-[0.4cqw]">
-          <ReadyUser text="Solve the problem" file="screenshot.png" />
-          <ReadyReply lines={2} />
-          <ReadyUser text="Add these questions" file="Serway BOOK.pdf" />
-          <ReadyReply lines={3} />
-          <ReadyUser text="Extract question 11" file="Serway BOOK.pdf" />
-          <ReadyReply lines={2} />
-        </div>
-        <div className="px-[0.6cqw] pb-[0.5cqw]">
-          <div className="flex items-center gap-[0.35cqw] rounded-[10px] border border-border bg-background p-[0.32cqw]">
-            <span className="grid size-[clamp(11px,2.1cqw,16px)] shrink-0 place-items-center rounded-[6px] bg-secondary text-muted-foreground">
-              <Plus className="size-[58%]" />
-            </span>
-            <span className="min-w-0 flex-1 truncate text-[clamp(4.5px,0.75cqw,7px)] leading-none text-muted-foreground">
-              Ask Delvin
-            </span>
-            <span className="bg-brand-gradient grid size-[clamp(11px,2.1cqw,16px)] shrink-0 place-items-center rounded-full text-white">
-              <ArrowUp className="size-[58%]" />
-            </span>
-          </div>
-        </div>
-      </aside>
     </div>
   )
 }
