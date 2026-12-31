@@ -189,7 +189,7 @@ function DeskCardBody({ shape }: { shape: IDeskCardShape }) {
         <div
           className="desk-artifact flex h-full items-center gap-2 rounded-2xl border border-border bg-card/90 px-4 shadow-sm"
           data-highlight-source=""
-          onTouchStart={(event) => onProseTouchStart(editor, event)}
+          onTouchStart={(event) => onProseTouchStart(editor, event, true)}
         >
           <span className="bg-brand-gradient grid size-8 shrink-0 place-items-center rounded-lg text-white">
             <CardIcon item={item} />
@@ -206,7 +206,7 @@ function DeskCardBody({ shape }: { shape: IDeskCardShape }) {
             if (target?.closest("[data-desk-card-drag]")) return
             event.stopPropagation()
           }}
-          onTouchStart={(event) => onProseTouchStart(editor, event)}
+          onTouchStart={(event) => onProseTouchStart(editor, event, true)}
         >
           <DynamicDeskWidget update={item} />
         </div>

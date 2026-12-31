@@ -538,6 +538,13 @@ html.explain-armed .board-node mjx-container[data-math-selected] {
     -webkit-user-select: text !important;
     user-select: text !important;
   }
+  /* Without Explain a finger pans, so holding must not start a text selection. */
+  .desk-tldraw:not(.desk-explain-on) .board-node [data-highlight-source],
+  .desk-tldraw:not(.desk-explain-on) .board-node [data-highlight-source] * {
+    -webkit-touch-callout: none !important;
+    -webkit-user-select: none !important;
+    user-select: none !important;
+  }
 }
 
 .board-node {

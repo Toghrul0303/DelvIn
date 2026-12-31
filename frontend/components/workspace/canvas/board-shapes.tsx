@@ -24,6 +24,7 @@ import { Bookmark, Eye, EyeOff } from "lucide-react"
 import { cn } from "@/lib/utils"
 import { isRenderableQuestionPrompt, sanitizeCanvasPrompt } from "@/lib/parse-task-assignment"
 import { notifyQuestionPainted, useDesk } from "../desk-context"
+import { useExplainMode } from "../explain-mode-context"
 import { useLanguage } from "../language-context"
 import { useMemoryBox, type QuestionClusterShape } from "../memory-box-context"
 import { BoardChartPlot } from "./board-chart-plot"
@@ -272,6 +273,7 @@ function collectQuestionCluster(editor: Editor, questionId: TLShapeId): Question
 
 function QuestionBody({ shape }: { shape: IBoardQuestionShape }) {
   const editor = useEditor()
+  const { armed } = useExplainMode()
   const compact = useCompact(shape.id)
   const selected = useValue(
     "board-question-selected",
@@ -402,8 +404,8 @@ function QuestionBody({ shape }: { shape: IBoardQuestionShape }) {
             data-highlight-source=""
             data-shape-id={shape.id}
             style={{ pointerEvents: "all", userSelect: "text" }}
-            onPointerDown={onMathPointerDown}
-            onTouchStart={(event) => onProseTouchStart(editor, event)}
+            onPointerDown={(event) => onMathPointerDown(event, armed)}
+            onTouchStart={(event) => onProseTouchStart(editor, event, armed)}
             className="min-w-0 truncate text-[13px] font-medium text-muted-foreground"
           >
             {title}
@@ -452,8 +454,8 @@ function QuestionBody({ shape }: { shape: IBoardQuestionShape }) {
                   "min-w-0 text-[15px] leading-7 text-pretty text-card-foreground",
                   showInlineFigures && "flex-1",
                 )}
-                onPointerDown={onMathPointerDown}
-                onTouchStart={(event) => onProseTouchStart(editor, event)}
+                onPointerDown={(event) => onMathPointerDown(event, armed)}
+                onTouchStart={(event) => onProseTouchStart(editor, event, armed)}
               >
                 <BoardRichText text={body} />
               </div>
@@ -512,6 +514,7 @@ function QuestionBody({ shape }: { shape: IBoardQuestionShape }) {
 
 function StepBody({ shape }: { shape: IBoardStepShape }) {
   const editor = useEditor()
+  const { armed } = useExplainMode()
   const compact = useCompact(shape.id)
   const hasLateral = useValue(
     "board-step-has-lateral",
@@ -544,8 +547,8 @@ function StepBody({ shape }: { shape: IBoardStepShape }) {
           data-highlight-source=""
           data-shape-id={shape.id}
           className="flex gap-2.5 text-sm leading-7 text-card-foreground"
-          onPointerDown={onMathPointerDown}
-          onTouchStart={(event) => onProseTouchStart(editor, event)}
+          onPointerDown={(event) => onMathPointerDown(event, armed)}
+          onTouchStart={(event) => onProseTouchStart(editor, event, armed)}
         >
           <span className="w-4 shrink-0 pt-0.5 text-[11px] font-medium tabular-nums text-muted-foreground/70">
             {shape.props.index + 1}
@@ -580,6 +583,7 @@ function StepBody({ shape }: { shape: IBoardStepShape }) {
 
 function ResultBody({ shape }: { shape: IBoardResultShape }) {
   const editor = useEditor()
+  const { armed } = useExplainMode()
   const compact = useCompact(shape.id)
   const { t } = useLanguage()
   const bodyRef = useMeasuredHeight(shape, `${shape.props.value}:${shape.props.summary}`, compact)
@@ -597,8 +601,8 @@ function ResultBody({ shape }: { shape: IBoardResultShape }) {
         data-highlight-source=""
         data-shape-id={shape.id}
         className={CARD_CLASS}
-        onPointerDown={onMathPointerDown}
-        onTouchStart={(event) => onProseTouchStart(editor, event)}
+        onPointerDown={(event) => onMathPointerDown(event, armed)}
+        onTouchStart={(event) => onProseTouchStart(editor, event, armed)}
       >
         <span className="text-[10px] font-medium tracking-[0.12em] text-muted-foreground uppercase">
           {t("desk.result")}
