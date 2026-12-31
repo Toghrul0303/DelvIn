@@ -65,9 +65,16 @@ export function BoardRichText({
   )
 }
 
-export function onMathPointerDown(event: PointerEvent) {
+/** On touch screens a press on prose goes to the canvas so a drag can pan; holding still
+ * starts the browser's own text selection (see touch-navigation.ts). While Explain is
+ * armed the canvas never sees the press. A mouse always selects text. */
+export function onMathPointerDown(event: PointerEvent, armed: boolean) {
   const target = event.target as HTMLElement | null
   if (!target) return
+  if (!armed) {
+    if (event.pointerType === "touch") return
+    if (event.pointerType === "pen" && window.matchMedia("(pointer: coarse)").matches) return
+  }
   if (target.closest("button, a, [data-board-action]")) return
   if (event.pointerType === "touch") {
     const host = event.currentTarget as HTMLElement

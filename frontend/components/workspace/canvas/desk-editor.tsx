@@ -33,6 +33,7 @@ import { useExplainMode } from "../explain-mode-context"
 import { DeskTldraw } from "./desk-tldraw"
 import { findCalculatorShape, toggleCalculatorShape } from "./desk-calculator-shape"
 import { DESK_CARD_TYPE } from "./desk-card-shape"
+import { installTouchNavigation } from "./touch-navigation"
 import {
   asShapeIdList,
   BOARD_BRANCH_TYPE,
@@ -56,7 +57,7 @@ const GENERATED_SHAPE_TYPES = new Set<string>([
   DESK_CARD_TYPE,
 ])
 
-function selectionIsGenerated(editor: Editor) {
+function hasGenerated(editor: Editor, shapes: TLShape[]) {
   const walk = (shape: TLShape): boolean => {
     if (GENERATED_SHAPE_TYPES.has(shape.type)) return true
     if (shape.type === "arrow") {
@@ -72,7 +73,18 @@ function selectionIsGenerated(editor: Editor) {
     }
     return false
   }
-  return editor.getSelectedShapes().some((shape) => walk(shape))
+  return shapes.some((shape) => walk(shape))
+}
+
+function selectionIsGenerated(editor: Editor) {
+  return hasGenerated(editor, editor.getSelectedShapes())
+}
+
+/** A finger held on a card has not selected it yet, so check the card itself. */
+function pressIsGenerated(editor: Editor) {
+  if (!editor.isIn("select.pointing_shape")) return false
+  const shape = editor.getShapeAtPoint(editor.inputs.getCurrentPagePoint(), { hitInside: true })
+  return Boolean(shape && hasGenerated(editor, [shape]))
 }
 
 function generatedRoot(editor: Editor, shape: TLShape): TLShape {
@@ -215,7 +227,7 @@ function DeskGeneratedContextMenu(props: TLUiContextMenuProps) {
   const editor = useEditor()
   const disabled = useValue(
     "generated-context-menu",
-    () => selectionIsGenerated(editor),
+    () => selectionIsGenerated(editor) || pressIsGenerated(editor),
     [editor],
   )
   return <DefaultContextMenu {...props} disabled={disabled} />
@@ -224,6 +236,8 @@ function DeskGeneratedContextMenu(props: TLUiContextMenuProps) {
 function SlimToolbar() {
   const editor = useEditor()
   const mobile = useMediaQuery("(max-width: 767px)")
+  // A finger pans with the Select tool, so Hand is redundant on touch screens.
+  const touch = useMediaQuery("(pointer: coarse)")
   const { t } = useLanguage()
   const { armed, setArmed } = useExplainMode()
   const calculatorOpen = useValue(
@@ -233,9 +247,9 @@ function SlimToolbar() {
   )
 
   return (
-    <DefaultToolbar orientation={mobile ? "horizontal" : "vertical"} minItems={7} maxItems={7}>
+    <DefaultToolbar orientation={mobile ? "horizontal" : "vertical"} minItems={touch ? 6 : 7} maxItems={touch ? 6 : 7}>
       <SelectToolbarItem />
-      <HandToolbarItem />
+      {touch ? null : <HandToolbarItem />}
       <DrawToolbarItem />
       <EraserToolbarItem />
       <TextToolbarItem />
@@ -424,6 +438,7 @@ export const DeskEditor = memo(function DeskEditor({
 
   const handleMount = useCallback((editor: Editor) => {
     onEditorRef.current(editor)
+    const uninstallTouch = installTouchNavigation(editor)
     const unsub = editor.store.listen(
       () => {
         window.dispatchEvent(new Event(DESK_CAMERA_EVENT))
@@ -431,6 +446,7 @@ export const DeskEditor = memo(function DeskEditor({
       { source: "user", scope: "session" },
     )
     return () => {
+      uninstallTouch()
       unsub()
     }
   }, [])
