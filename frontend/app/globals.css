@@ -571,6 +571,26 @@ html.explain-armed .board-node mjx-container[data-math-selected] {
   -webkit-user-select: none !important;
   user-select: none !important;
 }
+/* Cards shrink with the canvas zoom, so on touch screens the press area grows
+   sideways to a constant 44 screen px. Its height stops at the card padding: any
+   taller and it would feed back into the measured card height. */
+@media (pointer: coarse) {
+  .board-action::before {
+    content: "";
+    position: absolute;
+    top: -8px;
+    bottom: -16px;
+    left: -12px;
+    width: max(calc(100% + 24px), calc(44px / var(--tl-zoom, 1)));
+  }
+  .board-action--grow-left::before {
+    left: auto;
+    right: -2px;
+  }
+  .board-action--grow-left + .board-action::before {
+    left: -2px;
+  }
+}
 .board-action * {
   -webkit-user-select: none !important;
   user-select: none !important;

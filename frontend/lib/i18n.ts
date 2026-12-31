@@ -193,6 +193,7 @@ const en = {
     workingNotes: "Working Notes",
     closePanel: "Close panel",
     calculator: "Calculator",
+    useFinger: "Draw with finger",
     problemSubtitle: "Solution and analysis for this document",
     notes: "Notes",
     showTool: "Show {label}",

@@ -217,10 +217,13 @@ function BoardFrame({
   overflow?: CSSProperties["overflow"]
   children: ReactNode
 }) {
+  // A parked child is 1x1 with opacity 0, but its text still overflows that box and
+  // would catch presses meant for the question card's buttons underneath.
+  const parked = isCollapsedBoardShape({ w: width, h: height })
   return (
     <HTMLContainer
       className={cn("board-node", className)}
-      style={{ width, height, background: "transparent", overflow }}
+      style={{ width, height, background: "transparent", overflow, visibility: parked ? "hidden" : undefined }}
     >
       {children}
     </HTMLContainer>
@@ -406,19 +409,19 @@ function QuestionBody({ shape }: { shape: IBoardQuestionShape }) {
             {title}
           </p>
           <div className="flex shrink-0 items-center gap-1">
-            <button
+            <CanvasCaptureButton
               type="button"
               data-board-action=""
               aria-label={t("desk.flagQuestion")}
               title={t("desk.flagQuestion")}
-              className="board-action"
+              className="board-action board-action--grow-left"
               style={{ pointerEvents: "all" }}
               onPointerDown={(event) => event.stopPropagation()}
               onTouchStart={(event) => event.stopPropagation()}
               onClick={onFlagClick}
             >
               <Bookmark className="size-3.5" aria-hidden="true" />
-            </button>
+            </CanvasCaptureButton>
             <CanvasCaptureButton
               type="button"
               data-board-action=""

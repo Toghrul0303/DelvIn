@@ -24,7 +24,7 @@ import {
   type TLUiContextMenuProps,
   type TLUiOverrides,
 } from "tldraw"
-import { Calculator, CircleHelp } from "lucide-react"
+import { Calculator, CircleHelp, Pointer } from "lucide-react"
 import { DESK_CAMERA_EVENT } from "@/lib/desk-events"
 import { useMediaQuery } from "@/hooks/use-media-query"
 import { useMode } from "../mode-context"
@@ -332,10 +332,37 @@ function SelectionActionsToolbar() {
   )
 }
 
+/** The first Apple Pencil stroke makes tldraw ignore fingers. This is the way back. */
+function PenModeExit() {
+  const editor = useEditor()
+  const { t } = useLanguage()
+  const penMode = useValue("pen-mode", () => editor.getInstanceState().isPenMode, [editor])
+  if (!penMode) return null
+  return (
+    <button
+      type="button"
+      className="pointer-events-auto absolute top-3 left-1/2 flex h-11 -translate-x-1/2 items-center gap-2 rounded-[8px] border border-border bg-card px-3 text-sm font-medium whitespace-nowrap text-foreground shadow-sm"
+      onClick={() => editor.updateInstanceState({ isPenMode: false })}
+    >
+      <Pointer className="size-4 shrink-0" aria-hidden="true" />
+      {t("desk.useFinger")}
+    </button>
+  )
+}
+
+function DeskInFrontOfTheCanvas() {
+  return (
+    <>
+      <SelectionActionsToolbar />
+      <PenModeExit />
+    </>
+  )
+}
+
 const deskTldrawComponents: TLComponents = {
   Toolbar: SlimToolbar,
   ContextMenu: DeskGeneratedContextMenu,
-  InFrontOfTheCanvas: SelectionActionsToolbar,
+  InFrontOfTheCanvas: DeskInFrontOfTheCanvas,
   MainMenu: null,
   HelpMenu: null,
   PageMenu: null,
