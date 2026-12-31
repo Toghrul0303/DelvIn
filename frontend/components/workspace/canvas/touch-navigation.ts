@@ -64,16 +64,24 @@ function isFinger(editor: Editor, info: TLPointerEventInfo) {
 
 /**
  * Finger navigation for the Select tool: dragging empty canvas or an unselected card
- * pans, tapping selects, dragging a selected card moves it. Mouse and pen keep
- * tldraw's own behavior.
+ * pans, tapping selects, dragging a selected card moves it. Holding card text leaves
+ * the gesture to the browser's text selection. Mouse and pen keep tldraw's own behavior.
+ * Returns a cleanup function.
  */
-export function installTouchNavigation(editor: Editor) {
+export function installTouchNavigation(editor: Editor): () => void {
   const select = editor.root.children?.select
   const pointingCanvas = select?.children?.pointing_canvas
   const pointingShape = select?.children?.pointing_shape
-  if (!select || !pointingCanvas || !pointingShape) return
-  if (select.children?.[TouchPanning.id]) return
-  select.addChild(TouchPanning)
+  if (!select || !pointingCanvas || !pointingShape) return () => {}
+  if (!select.children?.[TouchPanning.id]) select.addChild(TouchPanning)
+
+  const original = {
+    canvasMove: pointingCanvas.onPointerMove,
+    enter: pointingShape.onEnter,
+    move: pointingShape.onPointerMove,
+    up: pointingShape.onPointerUp,
+    longPress: pointingShape.onLongPress,
+  }
 
   const canvasMove = pointingCanvas.onPointerMove?.bind(pointingCanvas)
   pointingCanvas.onPointerMove = (info) => {
@@ -88,6 +96,28 @@ export function installTouchNavigation(editor: Editor) {
   // on press and move it on drag; here the press waits to see if it is a tap or a pan.
   let pendingId: TLShapeId | null = null
   let pendingEnter: (() => void) | null = null
+  let onProse = false
+  // Set once a hold on prose belongs to the browser's text selection.
+  let selectingText = false
+  const container = editor.getContainer()
+  const notePress = (event: PointerEvent) => {
+    onProse =
+      event.pointerType !== "mouse" &&
+      event.target instanceof Element &&
+      Boolean(event.target.closest("[data-highlight-source]")) &&
+      !event.target.closest("button, a, [data-board-action], [data-desk-card-drag]")
+  }
+  // The browser's own hold can win the race against tldraw's long press timer.
+  const noteSelect = () => {
+    if (onProse) selectingText = true
+  }
+  container.addEventListener("pointerdown", notePress, { capture: true })
+  container.addEventListener("selectstart", noteSelect)
+  // Keep the board's own menu from covering the browser's selection menu.
+  const keepNativeMenu = (event: Event) => {
+    if (onProse) event.stopPropagation()
+  }
+  container.addEventListener("contextmenu", keepNativeMenu, { capture: true })
   const shapeEnter = pointingShape.onEnter?.bind(pointingShape)
   const shapeMove = pointingShape.onPointerMove?.bind(pointingShape)
   const shapeUp = pointingShape.onPointerUp?.bind(pointingShape)
@@ -95,6 +125,7 @@ export function installTouchNavigation(editor: Editor) {
 
   pointingShape.onEnter = (info: TLPointerEventInfo & { shape: TLShape }, from: string) => {
     pendingId = null
+    selectingText = false
     if (isFinger(editor, info)) {
       const target = editor.getOutermostSelectableShape(info.shape)
       if (!editor.getSelectedShapeIds().includes(target.id) && !editor.isAncestorSelected(target)) {
@@ -106,6 +137,7 @@ export function installTouchNavigation(editor: Editor) {
     shapeEnter?.(info, from)
   }
   pointingShape.onPointerMove = (info) => {
+    if (selectingText) return
     if (!pendingId) {
       shapeMove?.(info)
       return
@@ -113,6 +145,10 @@ export function installTouchNavigation(editor: Editor) {
     if (editor.inputs.getIsDragging()) select.transition(TouchPanning.id, info)
   }
   pointingShape.onLongPress = (info) => {
+    if (onProse && isFinger(editor, info)) {
+      selectingText = true
+      return
+    }
     if (!pendingId) {
       shapeLongPress?.(info)
       return
@@ -122,6 +158,10 @@ export function installTouchNavigation(editor: Editor) {
     pendingEnter?.()
   }
   pointingShape.onPointerUp = (info) => {
+    if (selectingText) {
+      select.transition("idle", info)
+      return
+    }
     if (!pendingId) {
       shapeUp?.(info)
       return
@@ -131,5 +171,15 @@ export function installTouchNavigation(editor: Editor) {
       editor.setSelectedShapes([pendingId])
     }
     select.transition("idle", info)
+  }
+  return () => {
+    container.removeEventListener("pointerdown", notePress, { capture: true })
+    container.removeEventListener("selectstart", noteSelect)
+    container.removeEventListener("contextmenu", keepNativeMenu, { capture: true })
+    pointingCanvas.onPointerMove = original.canvasMove
+    pointingShape.onEnter = original.enter
+    pointingShape.onPointerMove = original.move
+    pointingShape.onPointerUp = original.up
+    pointingShape.onLongPress = original.longPress
   }
 }

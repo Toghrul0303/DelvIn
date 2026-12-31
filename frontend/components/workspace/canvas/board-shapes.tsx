@@ -405,7 +405,7 @@ function QuestionBody({ shape }: { shape: IBoardQuestionShape }) {
             data-shape-id={shape.id}
             style={{ pointerEvents: "all", userSelect: "text" }}
             onPointerDown={(event) => onMathPointerDown(event, armed)}
-            onTouchStart={(event) => onProseTouchStart(editor, event, armed)}
+            onTouchStart={(event) => onProseTouchStart(editor, event)}
             className="min-w-0 truncate text-[13px] font-medium text-muted-foreground"
           >
             {title}
@@ -455,7 +455,7 @@ function QuestionBody({ shape }: { shape: IBoardQuestionShape }) {
                   showInlineFigures && "flex-1",
                 )}
                 onPointerDown={(event) => onMathPointerDown(event, armed)}
-                onTouchStart={(event) => onProseTouchStart(editor, event, armed)}
+                onTouchStart={(event) => onProseTouchStart(editor, event)}
               >
                 <BoardRichText text={body} />
               </div>
@@ -548,7 +548,7 @@ function StepBody({ shape }: { shape: IBoardStepShape }) {
           data-shape-id={shape.id}
           className="flex gap-2.5 text-sm leading-7 text-card-foreground"
           onPointerDown={(event) => onMathPointerDown(event, armed)}
-          onTouchStart={(event) => onProseTouchStart(editor, event, armed)}
+          onTouchStart={(event) => onProseTouchStart(editor, event)}
         >
           <span className="w-4 shrink-0 pt-0.5 text-[11px] font-medium tabular-nums text-muted-foreground/70">
             {shape.props.index + 1}
@@ -602,7 +602,7 @@ function ResultBody({ shape }: { shape: IBoardResultShape }) {
         data-shape-id={shape.id}
         className={CARD_CLASS}
         onPointerDown={(event) => onMathPointerDown(event, armed)}
-        onTouchStart={(event) => onProseTouchStart(editor, event, armed)}
+        onTouchStart={(event) => onProseTouchStart(editor, event)}
       >
         <span className="text-[10px] font-medium tracking-[0.12em] text-muted-foreground uppercase">
           {t("desk.result")}

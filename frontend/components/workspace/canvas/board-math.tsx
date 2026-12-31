@@ -65,8 +65,9 @@ export function BoardRichText({
   )
 }
 
-/** On touch screens, prose is selectable only while Explain is armed; otherwise a press
- * goes to the canvas so it can pan. A mouse always selects text. */
+/** On touch screens a press on prose goes to the canvas so a drag can pan; holding still
+ * starts the browser's own text selection (see touch-navigation.ts). While Explain is
+ * armed the canvas never sees the press. A mouse always selects text. */
 export function onMathPointerDown(event: PointerEvent, armed: boolean) {
   const target = event.target as HTMLElement | null
   if (!target) return
@@ -85,8 +86,8 @@ export function onMathPointerDown(event: PointerEvent, armed: boolean) {
 }
 
 /** Touch only. Lets prose select without the canvas cancelling the gesture. */
-export function onProseTouchStart(editor: Editor, event: TouchEvent<HTMLElement>, armed: boolean) {
-  if (event.touches.length === 0 || !armed) return
+export function onProseTouchStart(editor: Editor, event: TouchEvent<HTMLElement>) {
+  if (event.touches.length === 0) return
   const target = event.target as HTMLElement | null
   if (!target?.closest("[data-highlight-source]")) return
   if (target.closest("button, a, [data-board-action], [data-desk-card-drag]")) return

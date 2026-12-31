@@ -27,7 +27,6 @@ import {
 import { Calculator, CircleHelp, Pointer } from "lucide-react"
 import { DESK_CAMERA_EVENT } from "@/lib/desk-events"
 import { useMediaQuery } from "@/hooks/use-media-query"
-import { cn } from "@/lib/utils"
 import { useMode } from "../mode-context"
 import { useLanguage } from "../language-context"
 import { useExplainMode } from "../explain-mode-context"
@@ -434,13 +433,12 @@ export const DeskEditor = memo(function DeskEditor({
   onEditor: (editor: Editor | null) => void
 }) {
   const { dark } = useMode()
-  const { armed } = useExplainMode()
   const onEditorRef = useRef(onEditor)
   onEditorRef.current = onEditor
 
   const handleMount = useCallback((editor: Editor) => {
     onEditorRef.current(editor)
-    installTouchNavigation(editor)
+    const uninstallTouch = installTouchNavigation(editor)
     const unsub = editor.store.listen(
       () => {
         window.dispatchEvent(new Event(DESK_CAMERA_EVENT))
@@ -448,6 +446,7 @@ export const DeskEditor = memo(function DeskEditor({
       { source: "user", scope: "session" },
     )
     return () => {
+      uninstallTouch()
       unsub()
     }
   }, [])
@@ -462,7 +461,7 @@ export const DeskEditor = memo(function DeskEditor({
   const stableStore = frozenStore.current ?? store
 
   return (
-    <div className={cn("desk-tldraw absolute inset-0", armed && "desk-explain-on")}>
+    <div className="desk-tldraw absolute inset-0">
       <DeskTldraw
         key="DelvIn-desk"
         store={stableStore}
